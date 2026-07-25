@@ -2,895 +2,1197 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
 <meta name="theme-color" content="#1565C0">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="TT Planner">
-<meta name="description" content="Offline timetable allocation app for degree college — GFGC Chamarajanagar">
-<link rel="manifest" href="data:application/manifest+json;base64,eyJuYW1lIjogIkNvbGxlZ2UgVGltZXRhYmxlIFBsYW5uZXIgXHUyMDE0IEdGR0MgQ2hhbWFyYWphbmFnYXIiLCAic2hvcnRfbmFtZSI6ICJUVCBQbGFubmVyIiwgImRlc2NyaXB0aW9uIjogIk9mZmxpbmUgdGltZXRhYmxlIGFsbG9jYXRpb24gYXBwIGZvciBkZWdyZWUgY29sbGVnZSIsICJzdGFydF91cmwiOiAiLi9pbmRleC5odG1sIiwgImRpc3BsYXkiOiAic3RhbmRhbG9uZSIsICJiYWNrZ3JvdW5kX2NvbG9yIjogIiMxNTY1QzAiLCAidGhlbWVfY29sb3IiOiAiIzE1NjVDMCIsICJvcmllbnRhdGlvbiI6ICJhbnkiLCAiaWNvbnMiOiBbeyJzcmMiOiAiZGF0YTppbWFnZS9wbmc7YmFzZTY0LGlWQk9SdzBLR2dvQUFBQU5TVWhFVWdBQUFNQUFBQURBQ0FZQUFBQlMzR3dIQUFBREEwbEVRVlI0MnUzZHNhMkZNQXhBMGRUMGJNTTZMTUlRaklNWWlRMmdSU0pDdUNQeHNaVCsvbStmaHVhVllWcE96OHY2aW4rQ0I0RG5BZUI1QUhnZUFKNlhIb0F4dlEwQUJnQUFEQUFBR0FBQU1BQUFZQUFBd0FBQWdBRUFBQU1BQUFZQVl3QXdCZ0JqQURBR0FHTUFNQVlBWXdBd0JnQmpBREFHQUdNQU1BWUFZd0F3QmdCakFEQUdBR01BTUFZQVl3QXdCZ0JqQURBR0FHTitCbUNjOTJiZXVoMlBwMW56L1lWL0lRWUF6UUFBb0JrQUFEUURZREdhQWJBWXpRQllqR1lBTEVZekFCYWpHUUNMMFF5QXhXZ0d3R0kwQTJBeG1nR3dHTTBBV0l4bUFDeEdNd0FXb3hrQWk5RU1nTVZvQnNCaU5BUGdtRFFENEpnMEErQ1lOQVBnbURRRDRKZzBBK0NZTkFQZ21EUUQ0SmcwQStDWU5BUGdtRFFENEpnMEErQ1lOQVBnbURRRDRKZzBBK0NZTkFQZ21EUUQ0SmcwQStDWU5BUGdtRFFENEpnMEE2QlpNd0NhQVFCQU13QUFhQWFnQXFEMlIzbGVsZ2VBQjREbkFlQjVBSGhlTWdDK0FtbjJHUlFBelFBQW9Ca0FBRFFEQUlCbUFBRFFEQUFBbWdHd0dNMEFXSXhtQUN4R013QVdveGtBaTlFTWdNVm9Cc0JpTkFOZ01ab0JzQmpOQUZpTVpnQXNSak1BRnFNWkFJdlJESURGYUFiQVlqUURZREdhQWJBWXpRQTRKczBBT0NiTkFEZ216UUE0SnMwQU9DYk5BRGdtelFBNEpzMEFPQ2JOQURnbXpRQTRKczBBT0NiTkFEZ216UUE0SnMwQU9DYk5BRGdtelFBNEpzMEFPQ2JOQURnbXpWRUFQZjNzdmVkRkh3QWVBSjRIZ09jQjRIbkpBUGdLcE5sblVBQTBBd0NBWmdBQTBBd0FBSm9CQUVBekFBQm9Cc0JpTkFOZ01ab0JzQmpOQUZpTVpnQXNSak1BRnFNWkFJdlJESURGYUFiQVlqUURZREdhQWJBWXpRQllqR1lBTEVZekFCYWpHUUNMMFF5QXhXZ0d3R0kwQStDWU5BUGdtRFFENEpnMEErQ1lOQVBnbURRRDRKZzBBK0NZTkFQZ21EUUQ0SmcwQStDWU5BUGdtRFFENEpnMEErQ1lOQVBnbURRRDRKZzBBK0NZTkFQZ21EUUQ0SmcwQStDWU5BT2dXVE1BbWpVRG9Ca0FBRFFEQUlCbUFBRFFEQUFBbWdFQVFETUFMd0JhZXJYRmFOYjg1UUdnR1FBQU5BTUFnR1lBQU5BTUFBQ2Ewd0M0QUFBcmFJNkw5VFNRQUFBQUFFbEZUa1N1UW1DQyIsICJzaXplcyI6ICIxOTJ4MTkyIiwgInR5cGUiOiAiaW1hZ2UvcG5nIiwgInB1cnBvc2UiOiAiYW55IG1hc2thYmxlIn0sIHsic3JjIjogImRhdGE6aW1hZ2UvcG5nO2Jhc2U2NCxpVkJPUncwS0dnb0FBQUFOU1VoRVVnQUFBZ0FBQUFJQUNBWUFBQUQwZU5UNkFBQVA4MGxFUVZSNDJ1M2RRUTJGTUJBR1ljN2NjWU1kakNBQ09RUkpPQUFKcEd4b3UrSDdrekhRZWRrM040WnhYaThBQVBBdkJvOEFBSUFBQUFBQUFnQUFBQWdBQUFBZ0FBQUFnQUFBQUFBQ0FBQUFDQUFBQUNBQUFBQ0FBQUFBQUFJQUFBQUlBQUFBSUFBQUFJQUFBQUFBQWdBQUFId2VBR1ptWnRabUFzRE16RXdBQ0FBek16TUJJQURNek13RWdBQXdNek1UQUFMQXpNeE1BQWdBTXpNekFTQUF6TXpNQklBQU1ETXpFd0FDd016TVRBQ1ltWm1aQURBek16TUJZR1ptWmdMQXpNek1CSUNabVprSkFETXpNeE1BWm1abUpnRE16TXhNQUppWm1Ra0FBV0JtWmlZQUJJQ1ptWmtBRUFCbVptWUNRQUNZbVprSkFBRmdabVltQUFTQW1abVpBQkFBWm1abUFrQUFtSm1aQ1FBek16TVRBR1ptWmlZQXpNek1UQUNZbVptWkFEQXpNek1CWUdabVpnTEF6TXpNQklDWm1aa0pBRE16TXdFZ0FNek16QVNBQURBek14TUFBc0RNekV3QUNBQXpNek1CSUFETXpNd0VnQUF3TXpNVEFBTEF6TXhNQUFnQU16TXpBV0JtWm1ZQ3dNek16QVNBbVptWkNRQXpNek1UQUdabVppWUF6TXpNVEFDWW1abVpBREF6TXpNQllHWm1KZ0FFZ0ptWm1RQVFBR1ptWmdKQUFKaVptUWtBQVdCbVppWUFCSUNabVprQUVBQm1abVlDUUFDWW1aa0pBQUZnWm1ZbUFNek16RXdBbUptWm1RQXdNek16QVdCbVptWUN3TXpNekFTQW1abVpDUUF6TXpNVEFHWm1aaVlBek16TUJJQUFNRE16RXdBQ3dNek1UQUFJQURNek13RWdBTXpNekFTQUFEQXpNeE1BQXNETXpFd0FDQUF6TXpNQklBRE16TXdFZ0FBd016TVRBR1ptWmlZQXpNek1UQUNZbVptWkFEQXpNek1CWUdabVpnTEF6TXpNQklDWm1aa0pBRE16TTJzYUFOTnlJRG5iZnI3RysvRUxmdEdHNlArM0FJQUR3aSsvL0VJQUNBQUh4QUhobDE5K0lRQUVnQVBpZ1BBTGZpRUFCSUFENG9Ed0MzNGhBQVNBQStMOStBVy9FQUJ3UU1BditJVUFnQU1DZnNFdkJBQWNFUEFMZmlFQTRJQ0FYL0FMQVFBSEJQeUNYd2dBT0NEZ0YveENBTUFCQWIvZ0Z3SUFEZ2o0QmI4Q1FBREFBUUcvL1BJckFBUUFIQkR3eXkrL0FrQUF3QUhobDE5KytSVUFBZ0FPQ0wvODhzdXZBQkFBY0VENDVaZGZDQUFCNElBNElQenl5eThFZ0FCd1FCd1FmcjBmdnhBQUFzQUJjVUQ0QmI4UUFBTEFBWEZBK0FXL0VBQndRTUF2K0lVQWdBTUNmc0V2QkFBY0VQQUxmaUVBNElDQVgvQUxBUUFIQlB5Q1h3Z0FPQ0RnRi94Q0FNQUJBYi9nRndJQURnajRCYjhRQUhCQXdDKy8vQW9BQVFBSEJQenl5NjhBRUFCd1FNQXZ2L3dLQUFFQUI0UmZmdm5sVndBSUFEZ2cvUExMTHdTQUFIQkFIQkIrK2VVWEFrQUFPQ0FPQ0wvZWoxOElBQUhnZ0RnZy9JSmZDQUFCNElBNElQeUNYd2dBT0NEZ0YveENBTUFCQWIvZ0Z3SUFEZ2o0QmI4UUFIQkF3Qy80aFFDQUF3Sit3UzhFQUJ3UThBdCtJUURnZ0lCZjhBc0JBQWNFL0lKZkNBQTRJT0NYWDM0RmdBQ0FBd0orK2VWWEFBZ0FPQ0RnbDE5K0JZQUFnQVBDTDcvODhpc0FCQUFjRUg3NTVkZjdDUUFCNElBNElQenl5eThFZ0FCd1FCd1Fmdm5sRndKQUFEZ2dEZ2kvNEJjQ1FBQTRJQTRJditBWEFvQUVCd1Q4Z2w4SUFEZ2c0QmY4UWdEQUFRRy80QmNDQUE0SStBVy9FQUJ3UU1BditJVUFnQU1DZnNFdkJBQWNFUEFMZmlFQTRJQ0FYL0FMQVFBSEJQeUNYd0VnQU9DQWdGOSsrUlVBQWdBT0NQamxsMThCSUFEZ2dQRExMNy84Q2dBQkFBZUVYMzc1OVg0Q1FBQTRJQTRJdi96eUN3RWdBQndRQjRSZmZ2bUZBQkFBRG9nRHdpLzRoUUFRQUE2SUE4SXYrSVVBRUFBT2lQZmpGL3hDQU1BQkFiL2dGd0lBRGdqNEJiOFFBSEJBd0MvNGhRQ0FBd0ord1M4RUFCd1E4QXQrSVFEZ2dJQmY4QXNCQUFjRS9JSmZDQUE0SU9BWC9Bb0FBUUFIQlB6eXk2OEFFQUJ3UU1BdnYvd0tBQUVBQjRSZmZ2bmxWd0FJQURnZy9QTExMNzhDUUFEQUFlR1hYMzRoQUFTQUErS0E4TXN2dnhBQUFzQUJjVUQ0QmI4UUFBTEFBWEZBK0FXL0VBQUN3QUh4ZnZ5Q1h3Z0FPQ0RnRi94Q0FNQUJBYi9nRndJQURnajRCYjhRQUhCQXdDLzRoUUNBQXdKK3dTOEVBQndROEF0K0lRRGdnSUJmOEFzQkFBY0UvSUpmQVNBQTRJQ0FYMzc1RlFBQ0FBNEkrT1dYWHdFZ0FPQ0E4TXN2di93S0FBRUFCNFJmZnZubFZ3QUlBRGdnL1BMTEx3U0FBSEJBSEJCKytlVVhBa0FBT0NBT0NML2VqMThJQUFIZ2dEZ2cvSUpmQ0FBQjRJQTRJUHlDWHdnQU9DRGdGL3hDQU1BQkFiL2dGd0lBRGdqNEJiOFFBSEJBd0MvNGhRQ0FBd0ord1M4RUFCd1E4QXQrSVFEZ2dJQmY4QXNCQUFjRS9JSmZDQUE0SU9DWFgzNEZ3SnNBaVB4NEFBQkFUZ1FBQUFBQ0FBQUFDQUFBQUNBQUFBQ0FBQUFBQUFJQUFBQUlBQUFBSUFBQUFJQUFBQUFBQWdBQUFBZ0FBQUFnQUFBQWdBQUFBQUFDQUFBQUZBZEE5SHZDdnNuc2UrTGdGL3lpUHRIL2J3RUFCNFJmZnZtRkFCQUFEb2dEd2krLy9FSUFDQUFIeEFIaEYveENBQWdBQjhRQjRSZjhRZ0FJQUFmRSsvRUxmaUVBNElDQVgvQUxBUUFIQlB5Q1h3Z0FPQ0RnRi94Q0FNQUJBYi9nRndJQURnajRCYjhRQUhCQXdDLzRoUUNBQXdKK3dTOEVBQndROEF0K0JZQUFnQU1DZnZubFZ3QUlBRGdnNEpkZmZnV0FBSUFEd2krLy9QSXJBQVFBSEJCKytlV1hYd0VnQU9DQThNc3Z2eEFBQXNBQmNVRDQ1WmRmQ0FBQjRJQTRJUHg2UDM0aEFBU0FBK0tBOEF0K0lRQUVnQVBpZ1BBTGZpRUE0SUNBWC9BTEFRQUhCUHlDWHdnQU9DRGdGL3hDQU1BQkFiL2dGd0lBRGdqNEJiOFFBSEJBd0MvNGhRQ0FBd0ord1M4RUFCd1E4QXQrSVFEZ2dJQmZmdmtWQUFJQURnajQ1WmRmQVNBQTRJQ0FYMzc1RlFBQ0FBNEl2L3p5eTY4QUVBQndRUGpsbDE4SUFBSGdnRGdnL1BMTEx3U0FBSEJBSEJCK3ZSKy9FQUFDd0FGeFFQZ0Z2eEFBQXNBQmNVRDRCYjhRQUhCQXdDLzRoUUNBQXdKK3dTOEVBQndROEF0K0lRRGdnSUJmOEFzQkFBY0UvSUpmQ0FBNElPQVgvRUlBd0FFQnYrQVhBZ0FPQ1BnRnZ4QUFjRURBTDcvOENnQUJBQWNFL1BMTHJ3QVFBSEJBd0MrLy9Bb0FBUUFIaEY5KytlVlhBQWdBT0NEODhzdXY5eE1BQXNBQmNVRDQ1WmRmQ0FBQjRJQTRJUHp5eXk4RWdBQndRQndRZnNFdkJJQUFjRUFjRUg3Qkx3UUFDUTRJK0FXL0VBQndRTUF2K0lVQWdBTUNmc0V2QkFBY0VQQUxmaUVBNElDQVgvQUxBUUFIQlB5Q1h3Z0FPQ0RnRi94Q0FNQUJBYi9nRndJQURnajRCYjhDUUFEQUFRRy8vUElyQUFRQUhCRHd5eSsvQWtBQXdBSGhsMTkrK1JVQUFnQU9DTC84OHV2OUJJQUFjRUFjRUg3NTVSY0NRQUE0SUE0SXYvenlDd0VnQUJ3UUI0UmY4QXNCSUFBY0VBZUVYL0FMQVNBQUhCRHZ4eS80aFFDQUF3Sit3UzhFQUJ3UThBdCtJUURnZ0lCZjhBc0JBQWNFL0lKZkNBQTRJT0FYL0VJQXdBRUJ2K0FYQWdBT0NQZ0Z2eEFBY0VEQUwvZ1ZBQUlBRGdqNDVaZGZBU0FBNElDQVgzNzVGUUFDQUE0SXYvenl5NjhBRUFCd1FQamxsMTkrQllBQWdBUENMNy84UWdBSUFBZkVBZUdYWDM0aEFBU0FBK0tBOEF0K0lRQUVnQVBpZ1BBTGZpRUFCSUFENHYzNEJiOFFBSEJBd0MvNGhRQ0FBd0ord1M4RUFCd1E4QXQrSVFEZ2dJQmY4QXNCQUFjRS9JSmZDQUE0SU9BWC9FSUF3QUVCditBWEFnQU9DUGdGdndKQUFNQUJBYi84OGlzQUJBQWNFUERMTDc4Q1FBREFBZUdYWDM3NUZRQUNBQTRJdi96eXk2OEFFQUJ3UVBqbGwxOElBQUhnZ0RnZy9QTExMd1NBQUhCQUhCQit2UisvRUFBQ3dBRnhRUGdGdnhBQUFzQUJjVUQ0QmI4UUFIQkF3Qy80aFFDQUF3Sit3Uys2RG9ESWp3Y0FBT1JFQUFBQUlBQUFBSUFBQUFBQUFnQUFBQWdBQUFBZ0FBQUFnQUFBQUFBQ0FBQUFDQUFBQUNBQUFBQ0FBQUFBQUFJQUFBQUlBQUFBSUFBQUFFQnhBRVMvSit5YnpMNG5EbjdCTCtvVC9mOFdBSEJBK09XWFh3Z0FBZUNBT0NEODhzc3ZCSUFBY0VBY0VIN0JMd1NBQUhCQUhCQit3UzhFZ0FCd1FMd2Z2K0FYQWdBT0NQZ0Z2eEFBY0VEQUwvaUZBSUFEQW43Qkx3UUFIQkR3QzM0aEFPQ0FnRi93Q3dFQUJ3VDhnbDhJQURnZzRCZjhRZ0RBQVFHLzRGY0FDQUE0SU9DWFgzNEZnQUNBQXdKKytlVlhBQWdBT0NEODhzc3Z2d0pBQU1BQjRaZGZmdmtWQUFJQURnaS8vUElMQVNBQUhCQUhoRjkrK1lVQUVBQU9pQVBDci9makZ3SkFBRGdnRGdpLzRCY0NRQUE0SUE0SXYrQVhBZ0FPQ1BnRnZ4QUFjRURBTC9pRkFJQURBbjdCTHdRQUhCRHdDMzRoQU9DQWdGL3dDd0VBQndUOGdsOElBRGdnNEJmOFFnREFBUUcvNEJjQ0FBNEkrT1dYWHdFZ0FPQ0FnRjkrK1JVQUFnQU9DUGpsbDE4QklBRGdnUERMTDcvOENnQUJBQWVFWDM3NWhRQVFBQTZJQThJdnYveENBQWdBQjhRQjRkZjc4UXNCSUFBY0VBZUVYL0FMQVNBQUhCQUhoRi93Q3dFQUJ3VDhnbDhJQURnZzRCZjhRZ0RBQVFHLzRCY0NBQTRJK0FXL0VBQndRTUF2K0lVQWdBTUNmc0V2QkFBY0VQQUxmaUVBNElDQVgvQUxBUUFIQlB6eXk2OEFFQUJ3UU1BdnYvd0tBQUVBQndUODhzdXZBQkFBY0VENDVaZGZmZ1dBQUlBRHdpKy8vSG8vQVNBQUhCQUhoRjkrK1lVQUVBQU9pQVBDTDcvOFFnQUlBQWZFQWVFWC9FSUFDQUFIeEFIaEYveENBSkRnZ0lCZjhBc0JBQWNFL0lKZkNBQTRJT0FYL0VJQXdBRUJ2K0FYQWdBT0NQZ0Z2eEFBY0VEQUwvaUZBSUFEQW43Qkx3UUFIQkR3QzM0aEFPQ0FnRi93S3dBRUFCd1E4TXN2dndKQUFNQUJBYi84OGlzQUJBQWNFSDc1NVpkZkFTQUE0SUR3eXkrLzNrOEFDQUFIeEFIaGwxOStJUUFFZ0FQaWdQRExMNzhRQUFMQUFYRkErQVcvRUFBQ3dBRnhRUGdGdnhBQUFzQUI4WDc4Z2w4SUFEZ2c0QmY4UWdEQUFRRy80QmNDQUE0SStBVy9FQUJ3UU1BditJVUFnQU1DZnNFdkJBQWNFUEFMZmlFQTRJQ0FYL0FMQVFBSEJQeUNYd0VnQU9DQWdGOSsrUlVBQWdBT0NQamxsMThCSUFEZ2dQRExMNy84Q2dBQkFBZUVYMzc1NVZjQUNBQTRJUHp5eXk4RWdBQndRQndRZnZubEZ3SkFBRGdnRGdpLzRCY0NRQUE0SUE0SXYrQVhBa0FBT0NEZWoxL3dDd0VBQndUOGdsOElBRGdnNEJmOFFnREFBUUcvNEJjQ0FBNEkrQVcvRUFCd1FNQXYrSVVBZ0FNQ2ZzRXZCQUFjRVBBTGZpRUE0SUNBWC9BckFBUUFIQkR3eXkrL0FrQUF3QUVCdi96eUt3QUVBQndRZnZubGwxOEJJQURnZ1BETEw3LzhDZ0FCQUFlRVgzNzVoUUFRQUE2SUE4SXZ2L3hDQUFnQUI4UUI0ZGY3OFFzQklBQWNFQWVFWC9BTEFTQUFIQkFIaEYvd0N3RUFCd1Q4Z2w4SUFEZ2c0QmY4UWdEQUFRRy80QmNDQUE0SStBVy9FQUJ3UU1BditJVUFnQU1DZnNFdkJBQWNFUEFMZmlFQTRJQ0FYL0FMQVFBSEJQenl5NjhBRUFCd1FNQXZ2L3dLQUFFQUJ3VDg4c3V2QUJBQWNFRDQ1WmRmZmdXQUFJQUR3aSsvL0VJQUNBQUh4QUhobDE5K0lRQUVnQVBpZ1BEci9maUZBQkFBRG9nRHdpLzRoUUFRQUE2SUE4SXYrSVVBZ0FNQ2ZzRXZCQUFjRVBBTGZpRUE0SUNBWC9BTEFRQUhCUHlDWHdnQU9DRGdGL3hDQU1BQkFiL2dGd0lBRGdqNEJiOFFBSEJBd0MvNFJSOEJnUHhFRG9qMzR4ZjhJaWNDQUE0SXYvenlDd0VBQjhRQjRaZGZmaUVBNElBNElQeUNYd2dBT0NBT0NML2dGd0lBRG9qMzR4ZjhRZ0RBQVFHLzRCY0NBQTRJK0FXL0VBQndRTUF2K0lVQWdBTUNmc0V2QkFBY0VQQUxmaUVBNElDQVgvQUxBUUFIQlB5Q1h3Z0FPQ0RnRi94Q0FNQUJBYi84OGdzQkFBY0UvUExMTHg2NUFRcXNBYVpHVlRsN0FBQUFBRWxGVGtTdVFtQ0MiLCAic2l6ZXMiOiAiNTEyeDUxMiIsICJ0eXBlIjogImltYWdlL3BuZyIsICJwdXJwb3NlIjogImFueSBtYXNrYWJsZSJ9XX0=">
-<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAYAAABS3GwHAAADA0lEQVR42u3dsa2FMAxA0dT0bMM6LMIQjIMYiQ2gRSJCuCPxsZT+/m+fhuaVYVpOz8v6in+CB4DnAeB5AHgeAJ6XHoAxvQ0ABgAADAAAGAAAMAAAYAAAwAAAgAEAAAMAAAYAYwAwBgBjADAGAGMAMAYAYwAwBgBjADAGAGMAMAYAYwAwBgBjADAGAGMAMAYAYwAwBgBjADAGAGN+BmCc92beuh2Pp1nz/YV/IQYAzQAAoBkAADQDYDGaAbAYzQBYjGYALEYzABajGQCL0QyAxWgGwGI0A2AxmgGwGM0AWIxmACxGMwAWoxkAi9EMgMVoBsBiNAPgmDQD4Jg0A+CYNAPgmDQD4Jg0A+CYNAPgmDQD4Jg0A+CYNAPgmDQD4Jg0A+CYNAPgmDQD4Jg0A+CYNAPgmDQD4Jg0A+CYNAPgmDQD4Jg0A6BZMwCaAQBAMwAAaAagAqD2R3lelgeAB4DnAeB5AHheMgC+Amn2GRQAzQAAoBkAADQDAIBmAADQDAAAmgGwGM0AWIxmACxGMwAWoxkAi9EMgMVoBsBiNANgMZoBsBjNAFiMZgAsRjMAFqMZAIvRDIDFaAbAYjQDYDGaAbAYzQA4Js0AOCbNADgmzQA4Js0AOCbNADgmzQA4Js0AOCbNADgmzQA4Js0AOCbNADgmzQA4Js0AOCbNADgmzQA4Js0AOCbNADgmzVEAPf3svedFHwAeAJ4HgOcB4HnJAPgKpNlnUAA0AwCAZgAA0AwAAJoBAEAzAABoBsBiNANgMZoBsBjNAFiMZgAsRjMAFqMZAIvRDIDFaAbAYjQDYDGaAbAYzQBYjGYALEYzABajGQCL0QyAxWgGwGI0A+CYNAPgmDQD4Jg0A+CYNAPgmDQD4Jg0A+CYNAPgmDQD4Jg0A+CYNAPgmDQD4Jg0A+CYNAPgmDQD4Jg0A+CYNAPgmDQD4Jg0A+CYNAOgWTMAmjUDoBkAADQDAIBmAADQDAAAmgEAQDMALwBaerXFaNb85QGgGQAANAMAgGYAANAMAACa0wC4AAAraI6L9TSQAAAAAElFTkSuQmCC">
 <title>College Timetable Planner — GFGC Chamarajanagar</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 :root{
-  --blue:#1565C0;--blue-dk:#0D47A1;--blue-lt:#E3F0FF;--blue-mid:#90BFF9;
+  --blue:#1565C0;--blue-dk:#0D47A1;--blue-lt:#E3F0FF;
   --green:#2E7D32;--green-lt:#E8F5E9;
   --amber:#E65100;--amber-lt:#FFF3E0;
   --red:#C62828;--red-lt:#FFEBEE;
   --purple:#4A148C;--purple-lt:#F3E5F5;
   --indigo:#283593;--indigo-lt:#E8EAF6;
+  --teal:#00695C;--teal-lt:#E0F2F1;
   --bg:#F0F4FA;--surface:#FFF;--border:#D4DBE8;
   --text:#1A1F2E;--muted:#5C6478;--hint:#A0AAB4;
-  --sidebar-w:220px;--topbar-h:58px;
-  --radius:12px;--radius-sm:8px;--radius-pill:50px;
-  --shadow:0 2px 8px rgba(0,0,0,.07);--shadow-md:0 4px 16px rgba(0,0,0,.10);--shadow-lg:0 8px 28px rgba(0,0,0,.14);
+  --sw:230px;
   --font:'Segoe UI',system-ui,-apple-system,sans-serif;
-  --fs-xs:12px;--fs-sm:13px;--fs-base:15px;--fs-md:16px;--fs-lg:18px;--fs-xl:22px;--fs-2xl:30px;
+  --xs:11px;--sm:13px;--base:15px;--md:16px;--lg:18px;--xl:22px;
+  --r:12px;--rsm:8px;--rpill:50px;
+  --sh:0 2px 8px rgba(0,0,0,.07);--shm:0 4px 16px rgba(0,0,0,.10);--shl:0 8px 28px rgba(0,0,0,.14);
 }
-html,body{height:100%;font-family:var(--font);background:var(--bg);color:var(--text);font-size:var(--fs-base);overflow:hidden}
+html,body{height:100%;font-family:var(--font);background:var(--bg);color:var(--text);font-size:var(--base);overflow:hidden}
 #app{display:flex;height:100vh;width:100vw;overflow:hidden}
 
-/* SIDEBAR */
-.sidebar{width:var(--sidebar-w);flex-shrink:0;background:var(--blue-dk);display:flex;flex-direction:column;height:100vh;overflow:hidden;z-index:20}
-.sl-logo{padding:20px 16px 18px;border-bottom:1px solid rgba(255,255,255,.12)}
-.sl-logo .li{width:42px;height:42px;background:rgba(255,255,255,.18);border-radius:10px;display:flex;align-items:center;justify-content:center;margin-bottom:10px}
-.sl-logo .li svg{width:22px;height:22px;stroke:#fff;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.sl-logo .an{font-size:var(--fs-md);font-weight:700;color:#fff;line-height:1.25}
-.sl-logo .as{font-size:var(--fs-xs);color:rgba(255,255,255,.6);margin-top:3px;line-height:1.4}
-.sl-nav{flex:1;padding:10px 0;overflow-y:auto}
+/* ── SIDEBAR ── */
+.sidebar{width:var(--sw);flex-shrink:0;background:var(--blue-dk);display:flex;flex-direction:column;height:100vh;z-index:20}
+.sl-logo{padding:18px 16px 14px;border-bottom:1px solid rgba(255,255,255,.12)}
+.sl-logo .icon{width:40px;height:40px;background:rgba(255,255,255,.18);border-radius:10px;display:flex;align-items:center;justify-content:center;margin-bottom:9px}
+.sl-logo .icon svg{width:20px;height:20px;stroke:#fff;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.sl-logo .nm{font-size:var(--md);font-weight:700;color:#fff}
+.sl-logo .sub{font-size:11px;color:rgba(255,255,255,.6);margin-top:2px;line-height:1.4}
+.sl-nav{flex:1;padding:8px 0;overflow-y:auto}
 .sl-nav::-webkit-scrollbar{width:0}
-.nav-link{display:flex;align-items:center;gap:12px;padding:12px 18px;cursor:pointer;border:none;background:transparent;color:rgba(255,255,255,.72);font-size:var(--fs-base);font-weight:500;width:100%;text-align:left;border-left:3px solid transparent;transition:all .15s;white-space:nowrap}
-.nav-link svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+.nav-link{display:flex;align-items:center;gap:11px;padding:11px 16px;cursor:pointer;border:none;background:transparent;color:rgba(255,255,255,.72);font-size:var(--sm);font-weight:500;width:100%;text-align:left;border-left:3px solid transparent;transition:all .15s;white-space:nowrap}
+.nav-link svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
 .nav-link:hover{background:rgba(255,255,255,.09);color:#fff}
 .nav-link.active{background:rgba(255,255,255,.14);color:#fff;border-left-color:#fff;font-weight:600}
-.sl-bottom{padding:14px 16px;border-top:1px solid rgba(255,255,255,.12)}
-.install-btn{display:none;width:100%;padding:10px 14px;border-radius:var(--radius-sm);background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.3);color:#fff;font-size:var(--fs-sm);font-weight:600;cursor:pointer;align-items:center;gap:8px;margin-bottom:8px;font-family:var(--font);transition:background .15s}
-.install-btn.show{display:flex}
-.install-btn:hover{background:rgba(255,255,255,.28)}
-.install-btn svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
-.sl-ver{font-size:11px;color:rgba(255,255,255,.35);text-align:center}
+.sl-bottom{padding:12px 14px;border-top:1px solid rgba(255,255,255,.12)}
+.ibtn{display:none;width:100%;padding:9px 12px;border-radius:var(--rsm);background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.3);color:#fff;font-size:var(--sm);font-weight:600;cursor:pointer;align-items:center;gap:7px;margin-bottom:7px;font-family:var(--font)}
+.ibtn.show{display:flex}
+.ibtn svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+.sl-ver{font-size:11px;color:rgba(255,255,255,.3);text-align:center}
 
-/* MAIN */
+/* ── MAIN ── */
 .main{flex:1;display:flex;flex-direction:column;min-width:0;height:100vh;overflow:hidden}
-.topbar{height:var(--topbar-h);background:var(--surface);border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 24px;gap:14px;flex-shrink:0;box-shadow:var(--shadow)}
-.topbar h1{font-size:var(--fs-lg);font-weight:600;flex:1}
-.topbar-right{display:flex;align-items:center;gap:10px}
-.topbar-install-btn{display:none;padding:8px 16px;border-radius:var(--radius-pill);background:var(--blue);color:#fff;border:none;font-size:var(--fs-sm);font-weight:600;cursor:pointer;font-family:var(--font);align-items:center;gap:7px;transition:background .15s}
-.topbar-install-btn.show{display:flex}
-.topbar-install-btn:hover{background:var(--blue-dk)}
-.topbar-install-btn svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-.topbar-badge{font-size:var(--fs-xs);font-weight:600;padding:4px 10px;border-radius:var(--radius-pill);background:var(--blue-lt);color:var(--blue)}
-.content{flex:1;overflow-y:auto;overflow-x:hidden;padding:28px 28px 24px}
-.content::-webkit-scrollbar{width:6px}
+.topbar{height:54px;background:var(--surface);border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 22px;gap:12px;flex-shrink:0;box-shadow:var(--sh)}
+.topbar h1{font-size:var(--lg);font-weight:600;flex:1}
+.tb-install{display:none;padding:7px 15px;border-radius:var(--rpill);background:var(--blue);color:#fff;border:none;font-size:var(--sm);font-weight:600;cursor:pointer;font-family:var(--font);align-items:center;gap:6px}
+.tb-install.show{display:flex}
+.tb-install svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.badge{font-size:11px;font-weight:600;padding:3px 9px;border-radius:var(--rpill);background:var(--blue-lt);color:var(--blue)}
+.content{flex:1;overflow-y:auto;overflow-x:hidden;padding:22px 22px 18px}
+.content::-webkit-scrollbar{width:5px}
 .content::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px}
 
-/* SCREENS */
-.screen{display:none;flex-direction:column;gap:20px;max-width:1400px}
+/* ── SCREENS ── */
+.screen{display:none;flex-direction:column;gap:16px;max-width:1600px}
 .screen.active{display:flex}
 
-/* HERO */
-.hero{background:linear-gradient(135deg,var(--blue),var(--blue-dk));color:#fff;padding:28px;border-radius:var(--radius);box-shadow:var(--shadow-lg);display:flex;gap:28px;align-items:center;flex-wrap:wrap}
-.hero-text{flex:1;min-width:200px}
-.hero .college{font-size:var(--fs-sm);font-weight:700;letter-spacing:.08em;opacity:.72;text-transform:uppercase;margin-bottom:6px}
-.hero .class-name{font-size:var(--fs-xl);font-weight:700;margin-bottom:4px}
-.hero .sem{font-size:var(--fs-base);opacity:.82}
-.fill-label{font-size:var(--fs-sm);opacity:.82;margin-bottom:7px;display:flex;justify-content:space-between;margin-top:18px}
-.fill-track{height:8px;background:rgba(255,255,255,.22);border-radius:4px}
-.fill-bar{height:8px;background:#fff;border-radius:4px;transition:width .5s}
-.hero-stats{display:flex;gap:16px;flex-wrap:wrap}
-.hero-stat{text-align:center;background:rgba(255,255,255,.12);border-radius:10px;padding:14px 18px}
-.hero-stat .hval{font-size:var(--fs-2xl);font-weight:700;line-height:1}
-.hero-stat .hlbl{font-size:var(--fs-xs);opacity:.78;margin-top:4px;white-space:nowrap}
+/* ── CARDS ── */
+.card{background:var(--surface);border-radius:var(--r);padding:20px;box-shadow:var(--sh)}
+.card-title{font-size:var(--md);font-weight:600;margin-bottom:14px;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.cicon{width:30px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.cicon svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 
-/* QUICK CARDS */
-.quick-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
-.qcard{background:var(--surface);border-radius:var(--radius);padding:18px 20px;display:flex;align-items:center;gap:16px;box-shadow:var(--shadow);cursor:pointer;border:1.5px solid transparent;transition:all .15s}
-.qcard:hover{border-color:var(--blue-mid);box-shadow:var(--shadow-md);transform:translateY(-1px)}
-.qcard-icon{width:46px;height:46px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
-.qcard-icon svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.qcard-title{font-size:var(--fs-base);font-weight:600}
-.qcard-sub{font-size:var(--fs-sm);color:var(--muted);margin-top:3px}
+/* ── FORM ── */
+.ff{margin-bottom:12px}
+.ff label{display:block;font-size:var(--sm);font-weight:600;color:var(--muted);margin-bottom:5px}
+.ff input,.ff select{width:100%;padding:9px 12px;border:1.5px solid var(--border);border-radius:var(--rsm);font-size:var(--base);font-family:var(--font);color:var(--text);background:var(--bg);outline:none;-webkit-appearance:none;appearance:none;transition:border-color .15s}
+.ff input:focus,.ff select:focus{border-color:var(--blue);background:#fff}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.g4{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:8px}
 
-/* CARDS */
-.card{background:var(--surface);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow)}
-.card-title{font-size:var(--fs-md);font-weight:600;margin-bottom:16px;display:flex;align-items:center;gap:10px}
-.card-icon{width:32px;height:32px;border-radius:9px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
-.card-icon svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-
-/* SETUP GRID */
-.setup-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
-@media(max-width:900px){.setup-grid{grid-template-columns:1fr}}
-
-/* FORM */
-.form-field{margin-bottom:14px}
-.form-field label{display:block;font-size:var(--fs-sm);font-weight:600;color:var(--muted);margin-bottom:6px}
-.form-field input,.form-field select{width:100%;padding:10px 13px;border:1.5px solid var(--border);border-radius:var(--radius-sm);font-size:var(--fs-base);font-family:var(--font);color:var(--text);background:var(--bg);outline:none;-webkit-appearance:none;appearance:none;transition:border-color .15s}
-.form-field input:focus,.form-field select:focus{border-color:var(--blue);background:#fff}
-.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.g3{display:grid;grid-template-columns:1fr 1fr 90px;gap:8px}
-
-/* BUTTONS */
-.btn{padding:10px 20px;border-radius:var(--radius-pill);border:none;font-size:var(--fs-base);font-weight:600;cursor:pointer;font-family:var(--font);display:inline-flex;align-items:center;gap:7px;transition:all .15s;white-space:nowrap}
+/* ── BUTTONS ── */
+.btn{padding:9px 18px;border-radius:var(--rpill);border:none;font-size:var(--base);font-weight:600;cursor:pointer;font-family:var(--font);display:inline-flex;align-items:center;gap:6px;transition:all .15s;white-space:nowrap}
 .btn:hover{filter:brightness(1.08)}
-.btn:active{opacity:.82}
-.btn svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-.btn-primary{background:var(--blue);color:#fff}
-.btn-secondary{background:var(--blue-lt);color:var(--blue)}
-.btn-danger{background:var(--red-lt);color:var(--red)}
-.btn-success{background:var(--green-lt);color:var(--green)}
-.btn-warn{background:var(--amber-lt);color:var(--amber)}
-.btn-purple{background:var(--purple-lt);color:var(--purple)}
-.btn-indigo{background:var(--indigo-lt);color:var(--indigo)}
-.btn-full{width:100%;justify-content:center}
-.btn-row{display:flex;gap:10px;flex-wrap:wrap}
+.btn:active{opacity:.8}
+.btn svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.bp{background:var(--blue);color:#fff}
+.bs{background:var(--blue-lt);color:var(--blue)}
+.bd{background:var(--red-lt);color:var(--red)}
+.bsu{background:var(--green-lt);color:var(--green)}
+.bpu{background:var(--purple-lt);color:var(--purple)}
+.bi{background:var(--indigo-lt);color:var(--indigo)}
+.bw{background:var(--amber-lt);color:var(--amber)}
+.bfull{width:100%;justify-content:center}
+.brow{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
 
-/* CHIPS */
-.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
-.chip{font-size:var(--fs-sm);font-weight:500;padding:6px 12px;border-radius:var(--radius-pill);display:inline-flex;align-items:center;gap:5px}
-.chip-del{cursor:pointer;font-size:16px;line-height:1;opacity:.6}
-.chip-del:hover{opacity:1}
-.c-blue{background:var(--blue-lt);color:var(--blue)}
-.c-green{background:var(--green-lt);color:var(--green)}
-.c-amber{background:var(--amber-lt);color:var(--amber)}
-.c-purple{background:var(--purple-lt);color:var(--purple)}
-.c-indigo{background:var(--indigo-lt);color:var(--indigo)}
+/* ── CHIPS ── */
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chip{font-size:var(--sm);font-weight:500;padding:5px 10px;border-radius:var(--rpill);display:inline-flex;align-items:center;gap:4px}
+.cdel{cursor:pointer;font-size:15px;line-height:1;opacity:.6}
+.cdel:hover{opacity:1}
+.cbl{background:var(--blue-lt);color:var(--blue)}
+.cgr{background:var(--green-lt);color:var(--green)}
+.cam{background:var(--amber-lt);color:var(--amber)}
+.cpu{background:var(--purple-lt);color:var(--purple)}
+.cin{background:var(--indigo-lt);color:var(--indigo)}
+.cre{background:var(--red-lt);color:var(--red)}
+.cte{background:var(--teal-lt);color:var(--teal)}
 
-/* TIMETABLE — slots as ROWS, days as COLUMNS */
+/* ── SETUP 2-col ── */
+.s2{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+@media(max-width:1000px){.s2{grid-template-columns:1fr}}
+
+/* ── SUBJECT TABLE ── */
+.stbl{width:100%;border-collapse:collapse;font-size:var(--sm);margin-top:10px}
+.stbl th{background:var(--blue-lt);color:var(--blue);padding:8px 10px;text-align:left;font-weight:600;border:1px solid var(--border);white-space:nowrap}
+.stbl td{padding:6px 10px;border:1px solid var(--border);vertical-align:middle;font-size:var(--sm)}
+.stbl tr:nth-child(even) td{background:var(--bg)}
+.tbadge{font-size:11px;padding:2px 8px;border-radius:var(--rpill);font-weight:600}
+.tthy{background:#E3F0FF;color:#0D3B82}
+.tpra{background:#FFF3E0;color:#BF360C}
+
+/* ── CLASS TABS ── */
+.ctabs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:13px}
+.ctab{padding:7px 15px;border-radius:var(--rpill);font-size:var(--sm);font-weight:600;cursor:pointer;border:1.5px solid var(--border);background:var(--surface);color:var(--muted);transition:all .15s}
+.ctab:hover{border-color:var(--blue)}
+.ctab.active{background:var(--blue);color:#fff;border-color:var(--blue)}
+
+/* ── TT GRID — days=rows, slots=columns ── */
 .tt-scroll{overflow-x:auto}
-.tt-scroll::-webkit-scrollbar{height:5px}
+.tt-scroll::-webkit-scrollbar{height:4px}
 .tt-scroll::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px}
-.tt-table{border-collapse:separate;border-spacing:5px;min-width:500px;width:100%}
-.tt-table th{font-size:var(--fs-sm);font-weight:700;color:var(--muted);text-align:center;padding:7px 4px;letter-spacing:.03em;text-transform:uppercase;white-space:nowrap}
-.tt-table .slot-hd{text-align:left;padding:5px 10px;color:var(--text);font-size:var(--fs-sm);white-space:nowrap;font-weight:700;min-width:80px}
-.tt-cell{border-radius:9px;cursor:pointer;position:relative;vertical-align:top;padding:0;transition:transform .1s}
-.tt-cell:hover{transform:scale(1.03)}
-.ci{min-height:64px;border-radius:9px;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:6px 4px;gap:2px}
+.ttt{border-collapse:separate;border-spacing:4px;width:100%}
+.ttt th{font-size:var(--sm);font-weight:700;color:var(--muted);text-align:center;padding:7px 5px;text-transform:uppercase;white-space:nowrap;letter-spacing:.02em}
+.ttt .dhd{text-align:left;padding:5px 10px;color:var(--text);white-space:nowrap;min-width:78px;background:var(--bg);border-radius:6px;font-size:var(--sm)}
+.tcell{border-radius:8px;cursor:pointer;position:relative;vertical-align:top;padding:0;transition:transform .1s}
+.tcell:hover{transform:scale(1.04)}
+.ci{min-height:62px;border-radius:8px;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:5px 3px;gap:2px}
 .ci.empty{background:var(--bg);border:1.5px dashed var(--border)}
-.ci.empty:hover{border-color:var(--blue-mid);background:var(--blue-lt)}
-.ci-sub{font-size:12px;font-weight:700;text-align:center;line-height:1.3}
-.ci-fac{font-size:11px;text-align:center;opacity:.85}
-.ci-room{font-size:10px;text-align:center;opacity:.68}
-.ci-del{position:absolute;top:3px;right:4px;font-size:11px;cursor:pointer;opacity:0;transition:opacity .15s;background:rgba(0,0,0,.14);border-radius:50%;width:18px;height:18px;display:flex;align-items:center;justify-content:center;border:none;color:inherit}
-.tt-cell:hover .ci-del{opacity:1}
-.ci-plus{font-size:20px;color:var(--hint)}
+.ci.empty:hover{border-color:#90BFF9;background:var(--blue-lt)}
+.ci.lab-cell{border-radius:0} /* lab spans will be handled differently */
+.ci-sub{font-size:11px;font-weight:700;text-align:center;line-height:1.3}
+.ci-fac{font-size:10px;text-align:center;opacity:.85}
+.ci-room{font-size:9.5px;text-align:center;opacity:.7}
+.ci-del{position:absolute;top:2px;right:3px;font-size:11px;cursor:pointer;opacity:0;transition:opacity .15s;background:rgba(0,0,0,.14);border-radius:50%;width:17px;height:17px;display:flex;align-items:center;justify-content:center;border:none;color:inherit}
+.tcell:hover .ci-del{opacity:1}
+.ci-plus{font-size:18px;color:var(--hint)}
+.lunch-cell{background:#FFF9C4;border-radius:6px;text-align:center;font-size:10px;font-weight:700;color:#795500;padding:4px 2px;min-height:62px;display:flex;align-items:center;justify-content:center;writing-mode:vertical-rl;letter-spacing:.08em}
 
-/* LEGEND */
-.legend{display:flex;flex-wrap:wrap;gap:9px;margin-top:8px}
-.leg{display:inline-flex;align-items:center;gap:5px;font-size:var(--fs-sm);color:var(--muted)}
-.leg-dot{width:11px;height:11px;border-radius:3px;flex-shrink:0}
+/* ── LEGEND ── */
+.legend{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+.leg{display:inline-flex;align-items:center;gap:5px;font-size:var(--sm);color:var(--muted)}
+.leg-dot{width:10px;height:10px;border-radius:3px;flex-shrink:0}
 
-/* MASTER TT */
-.day-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
-.day-tab{padding:8px 18px;border-radius:var(--radius-pill);font-size:var(--fs-sm);font-weight:600;cursor:pointer;border:1.5px solid var(--border);background:var(--surface);color:var(--muted);transition:all .15s}
-.day-tab:hover{border-color:var(--blue-mid)}
-.day-tab.active{background:var(--blue);color:#fff;border-color:var(--blue)}
-.master-table{border-collapse:separate;border-spacing:4px;width:100%}
-.master-table th{font-size:12px;font-weight:700;text-align:center;padding:7px 5px;color:var(--muted);letter-spacing:.03em}
-.master-table .slot-hd{text-align:left;font-size:var(--fs-sm);font-weight:700;color:var(--text);white-space:nowrap;padding:5px 10px;min-width:110px}
-.mc{min-height:60px;border-radius:8px;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:5px 3px;gap:2px;cursor:pointer;position:relative}
+/* ── DAY TABS (master) ── */
+.dtabs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:13px}
+.dtab{padding:7px 15px;border-radius:var(--rpill);font-size:var(--sm);font-weight:600;cursor:pointer;border:1.5px solid var(--border);background:var(--surface);color:var(--muted);transition:all .15s}
+.dtab:hover{border-color:#90BFF9}
+.dtab.active{background:var(--blue);color:#fff;border-color:var(--blue)}
+
+/* ── MASTER CELL ── */
+.mc{min-height:54px;border-radius:7px;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:4px 3px;gap:1px}
 .mc.empty{background:var(--bg);border:1.5px dashed var(--border)}
-.mc.empty:hover{background:var(--blue-lt);border-color:var(--blue-mid)}
-.mc-sub{font-size:10px;font-weight:700;text-align:center;line-height:1.3}
-.mc-fac{font-size:9px;text-align:center;opacity:.85}
-.mc-room{font-size:8.5px;text-align:center;opacity:.68}
-.mc-del{position:absolute;top:2px;right:3px;font-size:11px;cursor:pointer;opacity:0;transition:opacity .15s;background:rgba(0,0,0,.14);border-radius:50%;width:16px;height:16px;display:flex;align-items:center;justify-content:center;border:none;color:inherit}
-.mc:hover .mc-del{opacity:1}
 
-/* SUMMARY */
-.summary-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.sum-stat{background:var(--bg);border-radius:10px;padding:16px;text-align:center}
-.sum-stat .sv{font-size:var(--fs-2xl);font-weight:700;line-height:1}
-.sum-stat .sl{font-size:var(--fs-sm);color:var(--muted);margin-top:5px}
-.fac-row{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--bg)}
-.fac-row:last-child{border-bottom:none}
-.fac-nm{font-size:var(--fs-sm);min-width:160px;font-weight:500}
-.fac-bar-w{flex:1;height:8px;background:var(--bg);border-radius:4px;overflow:hidden}
-.fac-bar-f{height:8px;background:var(--blue);border-radius:4px;transition:width .5s}
-.fac-hrs{font-size:var(--fs-sm);color:var(--muted);min-width:44px;text-align:right}
-.sub-row{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--bg)}
-.sub-row:last-child{border-bottom:none}
-.sub-dot{width:10px;height:10px;border-radius:3px;flex-shrink:0}
-.sub-title{flex:1;font-size:var(--fs-sm)}
-.sub-badge{font-size:12px;padding:3px 12px;border-radius:var(--radius-pill);font-weight:600}
-.conflict-box{background:var(--red-lt);border-left:4px solid var(--red);border-radius:var(--radius-sm);padding:14px 16px}
-.conflict-box .ct{font-size:var(--fs-base);font-weight:600;color:var(--red);margin-bottom:7px}
-.conflict-box li{font-size:var(--fs-sm);color:var(--red);margin-left:18px;margin-top:4px}
+/* ── SUMMARY ── */
+.sg3{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+.sstat{background:var(--bg);border-radius:10px;padding:14px;text-align:center}
+.sstat .sv{font-size:26px;font-weight:700;line-height:1}
+.sstat .sl{font-size:var(--sm);color:var(--muted);margin-top:4px}
+.frow{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--bg)}
+.frow:last-child{border-bottom:none}
+.fnm{font-size:var(--sm);min-width:160px;font-weight:500}
+.fbar-w{flex:1;height:7px;background:var(--bg);border-radius:4px;overflow:hidden}
+.fbar-f{height:7px;background:var(--blue);border-radius:4px;transition:width .5s}
+.fhrs{font-size:var(--sm);color:var(--muted);min-width:50px;text-align:right}
+.srow{display:flex;align-items:center;gap:9px;padding:7px 0;border-bottom:1px solid var(--bg)}
+.srow:last-child{border-bottom:none}
+.sdot{width:9px;height:9px;border-radius:3px;flex-shrink:0}
+.slbl{flex:1;font-size:var(--sm)}
+.sbadge{font-size:11px;padding:3px 9px;border-radius:var(--rpill);font-weight:600}
+.cbox{background:var(--red-lt);border-left:4px solid var(--red);border-radius:var(--rsm);padding:12px 14px}
+.cbox .ct{font-size:var(--base);font-weight:600;color:var(--red);margin-bottom:6px}
+.cbox li{font-size:var(--sm);color:var(--red);margin-left:16px;margin-top:3px}
 
-/* PRINT DIALOG MODAL */
-.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;z-index:1000;padding:20px}
-.modal-box{background:var(--surface);border-radius:var(--radius);padding:28px;width:100%;max-width:420px;box-shadow:var(--shadow-lg);animation:mIn .18s ease}
+/* ── INFO / WARN BOXES ── */
+.ibox{background:#E8F5E9;border-left:4px solid var(--green);border-radius:var(--rsm);padding:10px 13px;font-size:var(--sm);color:#1B5E20;margin-bottom:13px}
+.wbox{background:var(--amber-lt);border-left:4px solid var(--amber);border-radius:var(--rsm);padding:10px 13px;font-size:var(--sm);color:#4E2500;margin-bottom:13px}
+
+/* ── MODALS ── */
+.mo{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;z-index:1000;padding:20px}
+.mb{background:var(--surface);border-radius:var(--r);padding:24px;width:100%;max-width:430px;box-shadow:var(--shl);animation:mIn .18s ease}
 @keyframes mIn{from{transform:scale(.96);opacity:0}to{transform:scale(1);opacity:1}}
-.modal-title{font-size:var(--fs-lg);font-weight:700;margin-bottom:6px}
-.modal-sub{font-size:var(--fs-sm);color:var(--muted);margin-bottom:20px}
-.print-option{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:var(--radius-sm);border:1.5px solid var(--border);cursor:pointer;margin-bottom:10px;transition:all .15s;background:var(--surface)}
-.print-option:hover{border-color:var(--blue);background:var(--blue-lt)}
-.print-option .po-icon{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
-.print-option .po-icon svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.print-option .po-title{font-size:var(--fs-base);font-weight:600}
-.print-option .po-sub{font-size:var(--fs-sm);color:var(--muted);margin-top:2px}
-.modal-label{display:block;font-size:var(--fs-sm);font-weight:600;color:var(--muted);margin-bottom:6px}
-.modal-sel{width:100%;margin-bottom:12px;font-size:var(--fs-base);padding:10px 13px;border:1.5px solid var(--border);border-radius:var(--radius-sm);font-family:var(--font);color:var(--text);background:var(--bg);-webkit-appearance:none;appearance:none}
-.modal-sel:focus{border-color:var(--blue);outline:none;background:#fff}
-.modal-btns{display:flex;gap:10px;margin-top:8px}
+.mt{font-size:var(--lg);font-weight:700;margin-bottom:5px}
+.ms{font-size:var(--sm);color:var(--muted);margin-bottom:16px}
+.ml{display:block;font-size:var(--sm);font-weight:600;color:var(--muted);margin-bottom:5px;margin-top:10px}
+.msel,.minp{width:100%;font-size:var(--base);padding:9px 12px;border:1.5px solid var(--border);border-radius:var(--rsm);font-family:var(--font);color:var(--text);background:var(--bg);-webkit-appearance:none;appearance:none}
+.msel:focus,.minp:focus{border-color:var(--blue);outline:none;background:#fff}
+.mbtns{display:flex;gap:9px;margin-top:13px}
 
-/* ASSIGN MODAL */
-.assign-modal{background:var(--surface);border-radius:var(--radius);padding:28px;width:100%;max-width:380px;box-shadow:var(--shadow-lg);animation:mIn .18s ease}
-.assign-title{font-size:var(--fs-lg);font-weight:700;margin-bottom:18px}
+/* ── PRINT OPTIONS ── */
+.popt{display:flex;align-items:center;gap:13px;padding:12px 14px;border-radius:var(--rsm);border:1.5px solid var(--border);cursor:pointer;margin-bottom:8px;transition:all .15s;background:var(--surface)}
+.popt:hover{border-color:var(--blue);background:var(--blue-lt)}
+.popt-icon{width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.popt-icon svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.popt-title{font-size:var(--base);font-weight:600}
+.popt-sub{font-size:var(--sm);color:var(--muted);margin-top:2px}
 
-/* TOAST */
-.toast{position:fixed;bottom:28px;right:28px;background:#1A1F2E;color:#fff;padding:12px 22px;border-radius:var(--radius-pill);font-size:var(--fs-sm);font-weight:500;z-index:2000;animation:ti .2s ease;box-shadow:var(--shadow-lg);pointer-events:none}
-@keyframes ti{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
-
-/* MOBILE */
+/* ── MOBILE ── */
 @media(max-width:700px){
   .sidebar{display:none}
   #app{flex-direction:column}
   .main{height:100vh}
-  .topbar{padding:0 16px}
-  .content{padding:14px 14px 80px}
-  .bottomnav-mobile{display:flex!important}
-  .hero{flex-direction:column;gap:16px}
-  .setup-grid{grid-template-columns:1fr}
-  .summary-grid{grid-template-columns:1fr 1fr}
-  .modal-box,.assign-modal{max-width:100%;border-radius:22px 22px 0 0;position:fixed;bottom:0;left:0;right:0;padding:22px 18px 30px}
-  .modal-overlay{align-items:flex-end;padding:0}
+  .topbar{padding:0 14px}
+  .content{padding:12px 12px 74px}
+  .bnav{display:flex!important}
+  .s2{grid-template-columns:1fr}
+  .sg3{grid-template-columns:1fr 1fr}
+  .mb{max-width:100%;border-radius:20px 20px 0 0;position:fixed;bottom:0;left:0;right:0;padding:20px 16px 28px}
+  .mo{align-items:flex-end;padding:0}
 }
-.bottomnav-mobile{display:none;position:fixed;bottom:0;left:0;right:0;height:62px;background:var(--surface);border-top:1.5px solid var(--border);z-index:20;box-shadow:0 -2px 12px rgba(0,0,0,.08)}
-.bnav-item{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;padding:8px 0;border:none;background:transparent;color:var(--muted);font-size:11px;font-weight:500;transition:color .15s}
-.bnav-item svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.bnav-item.active{color:var(--blue)}
-.bnav-item.active svg{stroke:var(--blue)}
+.bnav{display:none;position:fixed;bottom:0;left:0;right:0;height:60px;background:var(--surface);border-top:1.5px solid var(--border);z-index:20}
+.bni{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;padding:7px 0;border:none;background:transparent;color:var(--muted);font-size:10px;font-weight:500}
+.bni svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.bni.active{color:var(--blue)}
+.bni.active svg{stroke:var(--blue)}
 
-/* ═══════ PRINT ═══════ */
+/* ════ PRINT ════ */
 @media print{
   *{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
   body,html{height:auto;overflow:auto;background:#fff}
-  #app,.sidebar,.topbar,.modal-overlay,.toast,.bottomnav-mobile{display:none!important}
-  #print-area{display:block!important;font-family:'Segoe UI',sans-serif;font-size:10pt}
-  .ppage{page-break-after:always;padding:10mm 12mm}
+  #app,.sidebar,.topbar,.mo,.toast,.bnav{display:none!important}
+  #parea{display:block!important;font-family:'Segoe UI',sans-serif;font-size:10pt}
+  .ppage{page-break-after:always;padding:8mm 10mm}
   .ppage:last-child{page-break-after:auto}
-  .ph{text-align:center;margin-bottom:10px;padding-bottom:8px;border-bottom:2.5px solid #1565C0}
-  .ph h2{font-size:15pt;font-weight:700;color:#1565C0}
-  .ph p{font-size:9.5pt;color:#555;margin-top:3px}
-  .ph .phs{font-size:9pt;color:#777;margin-top:2px;font-weight:600}
-  /* slots as rows, days as columns */
-  .pt{width:100%;border-collapse:collapse;margin-bottom:10px}
-  .pt th{background:#1565C0!important;color:#fff;padding:5px 6px;font-size:8.5pt;border:1px solid #1565C0;text-align:center}
-  .pt th.rh{text-align:left;min-width:80px;white-space:nowrap}
-  .pt td{border:1px solid #ccc;padding:4px 5px;vertical-align:top;font-size:8pt}
+  .ph{text-align:center;margin-bottom:9px;padding-bottom:7px;border-bottom:2.5px solid #1565C0}
+  .ph h2{font-size:14pt;font-weight:700;color:#1565C0}
+  .ph p{font-size:9pt;color:#555;margin-top:3px}
+  .ph .phs{font-size:8.5pt;color:#777;margin-top:2px;font-weight:600}
+  .pt{width:100%;border-collapse:collapse;margin-bottom:8px}
+  .pt th{background:#1565C0!important;color:#fff;padding:5px 6px;font-size:8pt;border:1px solid #1565C0;text-align:center;white-space:nowrap}
+  .pt th.rh{text-align:left;min-width:65px}
+  .pt td{border:1px solid #ccc;padding:3px 5px;vertical-align:top;font-size:7.5pt}
   .pt tr:nth-child(even) td{background:#F4F6FB}
-  .cellp{min-height:28px;padding:3px 4px;border-radius:3px}
-  .cellp .cs{font-size:8pt;font-weight:700}
-  .cellp .cf{font-size:7pt;opacity:.85}
-  .cellp .cr{font-size:6.5pt;opacity:.68}
-  /* master TT per day */
-  .mday{margin-bottom:14px;break-inside:avoid}
-  .mday-title{font-size:11pt;font-weight:700;color:#1565C0;background:#E3F0FF;padding:4px 10px;margin-bottom:5px}
-  .mt{width:100%;border-collapse:collapse;font-size:8pt}
-  .mt th{background:#1565C0!important;color:#fff;padding:4px 6px;text-align:left;font-size:7.5pt}
-  .mt th.rh{text-align:left;min-width:75px;white-space:nowrap}
-  .mt td{border:1px solid #ddd;padding:3px 5px;vertical-align:top}
-  .mt tr:nth-child(even) td{background:#F9F9F9}
-  .ml{font-size:7.5pt;font-weight:700}
-  .mf{font-size:6.5pt}
-  .mr{font-size:6pt;opacity:.75}
-  /* faculty TT */
-  .ft{width:100%;border-collapse:collapse;font-size:8.5pt;margin-bottom:12px}
-  .ft th{background:#1565C0!important;color:#fff;padding:5px 7px;text-align:center;font-size:8pt}
-  .ft th.rh{text-align:left;white-space:nowrap;min-width:80px}
-  .ft td{border:1px solid #ccc;padding:4px 6px;vertical-align:top}
+  .cellp{min-height:24px;padding:3px 4px;border-radius:3px}
+  .cellp .cs{font-size:7.5pt;font-weight:700}
+  .cellp .cf{font-size:6.5pt;opacity:.85}
+  .cellp .cr{font-size:6pt;opacity:.68}
+  .cellp.lab{background:#E0F2F1!important;}
+  .lp{background:#FFF9C4;text-align:center;font-size:7pt;font-weight:700;color:#795500;padding:3px;writing-mode:vertical-rl}
+  .mday{margin-bottom:12px;break-inside:avoid}
+  .mday-title{font-size:10pt;font-weight:700;color:#1565C0;background:#E3F0FF;padding:4px 8px;margin-bottom:4px}
+  .mt2{width:100%;border-collapse:collapse;font-size:7.5pt}
+  .mt2 th{background:#1565C0!important;color:#fff;padding:4px 5px;text-align:center;font-size:7pt;white-space:nowrap}
+  .mt2 th.rh{text-align:left;min-width:75px}
+  .mt2 td{border:1px solid #ddd;padding:3px 4px;vertical-align:top}
+  .mt2 tr:nth-child(even) td{background:#F9F9F9}
+  .ml2{font-size:7pt;font-weight:700}
+  .mf2{font-size:6pt}
+  .ft{width:100%;border-collapse:collapse;font-size:8pt;margin-bottom:10px}
+  .ft th{background:#1565C0!important;color:#fff;padding:4px 6px;text-align:center;font-size:7.5pt;white-space:nowrap}
+  .ft th.rh{text-align:left;min-width:65px}
+  .ft td{border:1px solid #ccc;padding:3px 5px;vertical-align:top}
   .ft tr:nth-child(even) td{background:#F4F6FB}
-  .fcs{font-size:8pt;font-weight:700}
-  .fcr{font-size:7pt;color:#555}
 }
+.toast{position:fixed;bottom:24px;right:24px;background:#1A1F2E;color:#fff;padding:10px 20px;border-radius:var(--rpill);font-size:var(--sm);font-weight:500;z-index:2000;animation:ti .2s ease;box-shadow:var(--shl);pointer-events:none}
+@keyframes ti{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
 </style>
 </head>
 <body>
-<div id="print-area" style="display:none"></div>
+<div id="parea" style="display:none"></div>
 <div id="app">
 
 <!-- SIDEBAR -->
 <aside class="sidebar">
   <div class="sl-logo">
-    <div class="li"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="3" x2="9" y2="9"/><line x1="15" y1="3" x2="15" y2="9"/></svg></div>
-    <div class="an">TT Planner</div>
-    <div class="as" id="sl-college">GFGC Chamarajanagar</div>
+    <div class="icon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="3" x2="9" y2="9"/><line x1="15" y1="3" x2="15" y2="9"/></svg></div>
+    <div class="nm">TT Planner</div>
+    <div class="sub" id="sl-col">GFGC Chamarajanagar</div>
   </div>
   <nav class="sl-nav">
-    <button class="nav-link active" id="snav-home" onclick="showScreen('home')"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>Home</button>
-    <button class="nav-link" id="snav-timetable" onclick="showScreen('timetable')"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="3" x2="9" y2="9"/><line x1="15" y1="3" x2="15" y2="9"/></svg>Class Timetable</button>
-    <button class="nav-link" id="snav-master" onclick="showScreen('master')"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>Master Timetable</button>
-    <button class="nav-link" id="snav-setup" onclick="showScreen('setup')"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l-.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 1 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>Setup</button>
-    <button class="nav-link" id="snav-summary" onclick="showScreen('summary')"><svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>Summary</button>
+    <button class="nav-link active" id="snav-home" onclick="go('home')"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>Home</button>
+    <button class="nav-link" id="snav-setup" onclick="go('setup')"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l-.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>Setup</button>
+    <button class="nav-link" id="snav-timetable" onclick="go('timetable')"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="3" x2="9" y2="9"/><line x1="15" y1="3" x2="15" y2="9"/></svg>Class Timetable</button>
+    <button class="nav-link" id="snav-master" onclick="go('master')"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>Master Timetable</button>
+    <button class="nav-link" id="snav-summary" onclick="go('summary')"><svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>Summary</button>
   </nav>
   <div class="sl-bottom">
-    <button class="install-btn" id="install-btn-sb" onclick="doInstall()">
-      <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Install App
-    </button>
-    <div class="sl-ver">v3.0 · Offline Ready</div>
+    <button class="ibtn" id="isb" onclick="doInstall()"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Install App</button>
+    <div class="sl-ver">v5.0 · Offline Ready</div>
   </div>
 </aside>
 
 <!-- MAIN -->
 <div class="main">
   <div class="topbar">
-    <h1 id="topbar-title">Dashboard</h1>
-    <div class="topbar-right">
-      <button class="topbar-install-btn" id="install-btn-top" onclick="doInstall()">
-        <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Install App
-      </button>
-      <span class="topbar-badge" id="topbar-badge">Offline Ready</span>
+    <h1 id="ttl">Dashboard</h1>
+    <div style="display:flex;align-items:center;gap:9px">
+      <button class="tb-install" id="itop" onclick="doInstall()"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Install App</button>
+      <span class="badge" id="badge">Offline Ready</span>
     </div>
   </div>
 
-  <div class="content" id="main-content">
+  <div class="content" id="content">
 
     <!-- HOME -->
     <div class="screen active" id="screen-home">
-      <div class="hero">
-        <div class="hero-text">
-          <div class="college" id="hero-college">Govt. First Grade College, Chamarajanagar</div>
-          <div class="class-name" id="hero-class">B.Sc. Physics V Sem</div>
-          <div class="sem" id="hero-sem">Odd Semester · 2025–26</div>
-          <div class="fill-label"><span>Class timetable progress</span><span id="fill-pct">0%</span></div>
-          <div class="fill-track"><div class="fill-bar" id="fill-bar" style="width:0%"></div></div>
-        </div>
-        <div class="hero-stats">
-          <div class="hero-stat"><div class="hval" id="hs-filled">0</div><div class="hlbl">Slots filled</div></div>
-          <div class="hero-stat"><div class="hval" id="hs-free">0</div><div class="hlbl">Free slots</div></div>
-          <div class="hero-stat"><div class="hval" id="hs-subs">0</div><div class="hlbl">Subjects</div></div>
-          <div class="hero-stat"><div class="hval" id="hs-fac">0</div><div class="hlbl">Faculty</div></div>
-        </div>
+      <div style="background:linear-gradient(135deg,var(--blue),var(--blue-dk));color:#fff;padding:24px;border-radius:var(--r);box-shadow:var(--shl)">
+        <div style="font-size:11px;font-weight:700;letter-spacing:.08em;opacity:.7;text-transform:uppercase;margin-bottom:5px" id="h-col">GFGC Chamarajanagar</div>
+        <div style="font-size:var(--xl);font-weight:700;margin-bottom:3px">College Timetable Planner</div>
+        <div style="font-size:var(--sm);opacity:.8" id="h-sem">Odd Semester · 2025–26</div>
       </div>
-      <div class="quick-grid">
-        <div class="qcard" onclick="showScreen('timetable')">
-          <div class="qcard-icon" style="background:#E3F0FF;color:var(--blue)"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="3" x2="9" y2="9"/><line x1="15" y1="3" x2="15" y2="9"/></svg></div>
-          <div><div class="qcard-title">Class Timetable</div><div class="qcard-sub">Assign subjects to periods</div></div>
-        </div>
-        <div class="qcard" onclick="showScreen('master')">
-          <div class="qcard-icon" style="background:#E8EAF6;color:var(--indigo)"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg></div>
-          <div><div class="qcard-title">Master Timetable</div><div class="qcard-sub">All streams &amp; classes, day-wise</div></div>
-        </div>
-        <div class="qcard" onclick="openPrintDialog()">
-          <div class="qcard-icon" style="background:#F3E5F5;color:var(--purple)"><svg viewBox="0 0 24 24"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg></div>
-          <div><div class="qcard-title">Print</div><div class="qcard-sub">All print options</div></div>
-        </div>
-        <div class="qcard" onclick="showScreen('setup')">
-          <div class="qcard-icon" style="background:#E8F5E9;color:var(--green)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l-.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 1 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></div>
-          <div><div class="qcard-title">Setup</div><div class="qcard-sub">Subjects, faculty, rooms, slots</div></div>
-        </div>
-        <div class="qcard" onclick="showScreen('summary')">
-          <div class="qcard-icon" style="background:#FFF3E0;color:var(--amber)"><svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
-          <div><div class="qcard-title">Summary &amp; Load</div><div class="qcard-sub">Faculty hours &amp; conflicts</div></div>
-        </div>
-      </div>
+      <div id="home-cards" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(195px,1fr));gap:12px"></div>
+      <div class="card"><div class="card-title">Status</div><div id="home-status" style="font-size:var(--sm);color:var(--muted)">Loading…</div></div>
     </div>
 
     <!-- SETUP -->
     <div class="screen" id="screen-setup">
-      <div class="setup-grid">
-        <div style="display:flex;flex-direction:column;gap:18px">
-          <div class="card">
-            <div class="card-title"><span class="card-icon" style="background:#E3F0FF;color:var(--blue)"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span>College &amp; Department</div>
-            <div class="form-field"><label>College name</label><input type="text" id="college-name" placeholder="Govt. First Grade College, Chamarajanagar"></div>
-            <div class="form-field"><label>Class / Programme</label><input type="text" id="dept-input" placeholder="B.Sc. Physics V Sem"></div>
-            <div class="g2">
-              <div class="form-field"><label>Semester type</label><select id="sem-input"><option>Odd Semester</option><option>Even Semester</option></select></div>
-              <div class="form-field"><label>Academic year</label><input type="text" id="year-input" placeholder="2025–26"></div>
-            </div>
-            <button class="btn btn-primary btn-full" onclick="saveDept()">Save Details</button>
-          </div>
-          <div class="card">
-            <div class="card-title"><span class="card-icon" style="background:#E8EAF6;color:var(--indigo)"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg></span>Streams &amp; Classes <small style="font-size:12px;font-weight:400;color:var(--muted)">(Master TT)</small></div>
-            <div class="g3">
-              <div class="form-field"><label>Stream</label><select id="str-stream"><option>B.Sc.</option><option>B.A.</option><option>B.Com.</option><option>B.B.A.</option><option>M.A.</option><option>M.Sc.</option><option>M.Com.</option><option>Other</option></select></div>
-              <div class="form-field"><label>Section / Year</label><input type="text" id="str-section" placeholder="I Year / A"></div>
-              <div class="form-field"><label>Label</label><input type="text" id="str-label" placeholder="BSc1A"></div>
-            </div>
-            <div class="btn-row">
-              <button class="btn btn-indigo" onclick="addStream()">+ Add Class</button>
-              <button class="btn btn-secondary" onclick="loadDefaultStreams()">Load Defaults</button>
-            </div>
-            <div class="chips" id="stream-chips"></div>
-          </div>
-          <div class="card">
-            <div class="card-title"><span class="card-icon" style="background:#F3E5F5;color:var(--purple)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span>Time Slots</div>
-            <div class="g2">
-              <div class="form-field"><label>From</label><input type="text" id="slot-from" placeholder="9:00 AM"></div>
-              <div class="form-field"><label>To</label><input type="text" id="slot-to" placeholder="10:00 AM"></div>
-            </div>
-            <div class="btn-row">
-              <button class="btn btn-purple" onclick="addSlot()">+ Add Slot</button>
-              <button class="btn btn-secondary" onclick="loadDefaultSlots()">Load Defaults</button>
-            </div>
-            <div class="chips" id="slot-chips"></div>
-          </div>
+      <!-- College -->
+      <div class="card">
+        <div class="card-title"><span class="cicon" style="background:var(--blue-lt);color:var(--blue)"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span>College &amp; Semester</div>
+        <div class="g3">
+          <div class="ff"><label>College name</label><input type="text" id="i-col" placeholder="Govt. First Grade College, Chamarajanagar"></div>
+          <div class="ff"><label>Semester</label><select id="i-sem"><option>Odd Semester</option><option>Even Semester</option></select></div>
+          <div class="ff"><label>Academic year</label><input type="text" id="i-yr" placeholder="2025–26"></div>
         </div>
-        <div style="display:flex;flex-direction:column;gap:18px">
-          <div class="card">
-            <div class="card-title"><span class="card-icon" style="background:#E3F0FF;color:var(--blue)"><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>Subjects</div>
-            <div class="form-field"><label>Subject name</label><input type="text" id="sub-name" placeholder="e.g. Nuclear &amp; Particle Physics"></div>
-            <div class="g3">
-              <div class="form-field"><label>Code</label><input type="text" id="sub-code" placeholder="PHY502"></div>
-              <div class="form-field"><label>Type</label><select id="sub-type"><option value="theory">Theory</option><option value="practical">Practical</option></select></div>
-              <div class="form-field"><label>Hrs/wk</label><input type="number" id="sub-hrs" placeholder="3" min="1" max="10"></div>
-            </div>
-            <button class="btn btn-secondary btn-full" onclick="addSubject()">+ Add Subject</button>
-            <div class="chips" id="sub-chips"></div>
+        <button class="btn bp" onclick="saveCol()">Save</button>
+      </div>
+
+      <!-- Time slots -->
+      <div class="card">
+        <div class="card-title"><span class="cicon" style="background:var(--purple-lt);color:var(--purple)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span>Time Slots
+          <span style="font-size:12px;font-weight:400;color:var(--muted)">— add each period; mark as Theory, Practical, or Lunch break</span></div>
+        <div class="ibox">Practical slots should be 2 consecutive entries. Lunch break appears as a divider.</div>
+        <div class="g4">
+          <div class="ff"><label>From</label><input type="text" id="sl-f" placeholder="9:00"></div>
+          <div class="ff"><label>To</label><input type="text" id="sl-t" placeholder="10:00"></div>
+          <div class="ff"><label>Label (optional)</label><input type="text" id="sl-l" placeholder="9:00–10:00"></div>
+          <div class="ff"><label>Type</label><select id="sl-tp"><option value="theory">Theory</option><option value="practical">Practical</option><option value="lunch">Lunch Break</option></select></div>
+        </div>
+        <div class="brow">
+          <button class="btn bpu" onclick="addSlot()">+ Add Slot</button>
+          <button class="btn bs" onclick="loadDefSlots()">Load Defaults (B.Sc.)</button>
+        </div>
+        <div class="chips" id="slot-chips"></div>
+      </div>
+
+      <div class="s2">
+        <!-- Classes -->
+        <div class="card">
+          <div class="card-title"><span class="cicon" style="background:var(--indigo-lt);color:var(--indigo)"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg></span>Classes / Sections</div>
+          <div class="g3">
+            <div class="ff"><label>Stream</label><select id="cl-s"><option>B.Sc.</option><option>B.A.</option><option>B.Com.</option><option>B.B.A.</option><option>M.Sc.</option><option>M.A.</option><option>M.Com.</option><option>Other</option></select></div>
+            <div class="ff"><label>Year / Section</label><input type="text" id="cl-y" placeholder="I Year"></div>
+            <div class="ff"><label>Short label</label><input type="text" id="cl-lb" placeholder="BSc1"></div>
           </div>
-          <div class="card">
-            <div class="card-title"><span class="card-icon" style="background:#E8F5E9;color:var(--green)"><svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>Faculty</div>
-            <div class="g2">
-              <div class="form-field"><label>Full name</label><input type="text" id="fac-name" placeholder="LOKESH G. N."></div>
-              <div class="form-field"><label>Initials</label><input type="text" id="fac-init" placeholder="LGN"></div>
-            </div>
-            <button class="btn btn-full" style="background:#E8F5E9;color:var(--green)" onclick="addFaculty()">+ Add Faculty</button>
-            <div class="chips" id="fac-chips"></div>
+          <div class="brow">
+            <button class="btn bi" onclick="addClass()">+ Add Class</button>
+            <button class="btn bs" onclick="loadDefClasses()">Load B.Sc. Defaults</button>
           </div>
-          <div class="card">
-            <div class="card-title"><span class="card-icon" style="background:#FFF3E0;color:var(--amber)"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></span>Rooms &amp; Labs</div>
-            <div class="g2">
-              <div class="form-field"><label>Room name</label><input type="text" id="room-name" placeholder="Room 101"></div>
-              <div class="form-field"><label>Type</label><select id="room-type"><option value="classroom">Classroom</option><option value="lab">Laboratory</option></select></div>
-            </div>
-            <button class="btn btn-full" style="background:#FFF3E0;color:var(--amber)" onclick="addRoom()">+ Add Room / Lab</button>
-            <div class="chips" id="room-chips"></div>
+          <div class="chips" id="class-chips"></div>
+        </div>
+
+        <!-- Rooms -->
+        <div class="card">
+          <div class="card-title"><span class="cicon" style="background:var(--amber-lt);color:var(--amber)"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></span>Rooms &amp; Labs</div>
+          <div class="g2">
+            <div class="ff"><label>Name</label><input type="text" id="rm-n" placeholder="Room 101 / Physics Lab"></div>
+            <div class="ff"><label>Type</label><select id="rm-t"><option value="classroom">Classroom</option><option value="lab">Laboratory</option></select></div>
           </div>
+          <button class="btn bw bfull" onclick="addRoom()">+ Add Room / Lab</button>
+          <div class="chips" id="room-chips"></div>
         </div>
       </div>
-      <div><button class="btn btn-primary" onclick="showScreen('timetable')">Go to Timetable →</button></div>
+
+      <!-- Faculty -->
+      <div class="card">
+        <div class="card-title"><span class="cicon" style="background:var(--green-lt);color:var(--green)"><svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>Faculty</div>
+        <div class="ibox">Add all teaching staff. Initials are used in the timetable cells. Max periods/week: leave 0 for no limit.</div>
+        <div class="g4">
+          <div class="ff"><label>Full name</label><input type="text" id="fc-n" placeholder="LOKESH G. N."></div>
+          <div class="ff"><label>Initials</label><input type="text" id="fc-i" placeholder="GNL"></div>
+          <div class="ff"><label>Department</label><input type="text" id="fc-d" placeholder="Physics"></div>
+          <div class="ff"><label>Max periods/week</label><input type="number" id="fc-m" placeholder="18" min="0"></div>
+        </div>
+        <button class="btn bsu bfull" onclick="addFaculty()">+ Add Faculty</button>
+        <div class="chips" id="fac-chips"></div>
+      </div>
+
+      <!-- Subject-Faculty-Class mapping (THE key table) -->
+      <div class="card">
+        <div class="card-title">
+          <span class="cicon" style="background:var(--blue-lt);color:var(--blue)"><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>
+          Subject Assignments
+          <span style="font-size:12px;font-weight:400;color:var(--muted)">— which subject, which teacher, which class, how many periods</span>
+        </div>
+        <div class="ibox">
+          <strong>Rules enforced during auto-fill:</strong>
+          Theory — max 1 period/day/subject/class, spread across different days. 
+          Practical — placed as 2 consecutive practical-type slots on the same day. 
+          Faculty — never double-booked across classes in the same slot.
+        </div>
+        <div class="g4">
+          <div class="ff"><label>Class</label><select id="sb-cl"></select></div>
+          <div class="ff"><label>Subject name</label><input type="text" id="sb-n" placeholder="Physics"></div>
+          <div class="ff"><label>Code</label><input type="text" id="sb-c" placeholder="PHY"></div>
+          <div class="ff"><label>Type</label><select id="sb-tp"><option value="theory">Theory</option><option value="practical">Practical</option></select></div>
+        </div>
+        <div class="g3">
+          <div class="ff"><label>Faculty teaching this</label><select id="sb-fc"></select></div>
+          <div class="ff"><label>Periods per week</label><input type="number" id="sb-p" placeholder="3" min="1" max="12"></div>
+          <div class="ff" style="align-self:flex-end"><label>&nbsp;</label><button class="btn bs bfull" onclick="addSubject()">+ Add Assignment</button></div>
+        </div>
+        <div id="sub-tbl" style="overflow-x:auto;margin-top:10px"></div>
+      </div>
+
+      <div><button class="btn bp" onclick="go('timetable')">Go to Timetable →</button></div>
     </div>
 
-    <!-- CLASS TIMETABLE — slots=rows, days=columns -->
+    <!-- CLASS TIMETABLE -->
     <div class="screen" id="screen-timetable">
-      <div class="card" style="padding:16px 20px">
-        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
-          <span style="font-size:var(--fs-md);font-weight:600;flex:1" id="tt-dept-label"></span>
-          <button class="btn btn-success" onclick="autoFill()"><svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>Auto-fill</button>
-          <button class="btn btn-danger" onclick="clearAll()"><svg viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/></svg>Clear</button>
-          <button class="btn btn-purple" onclick="openPrintDialog()"><svg viewBox="0 0 24 24"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>Print…</button>
+      <div class="card" style="padding:13px 18px">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+          <span style="font-size:var(--md);font-weight:600;flex:1">Class Timetable</span>
+          <button class="btn bsu" onclick="autoFill()"><svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>Auto-fill All</button>
+          <button class="btn bd" onclick="clearTT()"><svg viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/></svg>Clear</button>
+          <button class="btn bpu" onclick="openPrintDlg()"><svg viewBox="0 0 24 24"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>Print…</button>
         </div>
-        <p style="font-size:var(--fs-sm);color:var(--muted);margin-top:8px">Click any empty cell to assign. Hover assigned cell to delete.</p>
+        <p style="font-size:var(--sm);color:var(--muted);margin-top:7px">Select a class tab · Click cell to assign/edit · Lab slots marked in teal</p>
       </div>
+      <div class="ctabs" id="ctabs"></div>
       <div class="card">
-        <div class="tt-scroll"><table class="tt-table" id="tt-table"></table></div>
-        <div class="legend" id="tt-legend"></div>
+        <div class="tt-scroll"><table class="ttt" id="ttt"></table></div>
+        <div class="legend" id="tt-leg"></div>
       </div>
     </div>
 
     <!-- MASTER TIMETABLE -->
     <div class="screen" id="screen-master">
-      <div class="card" style="padding:16px 20px">
-        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
-          <span style="font-size:var(--fs-md);font-weight:600;flex:1">Master Timetable — All Streams &amp; Classes</span>
-          <button class="btn btn-purple" onclick="openPrintDialog()"><svg viewBox="0 0 24 24"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>Print…</button>
-          <button class="btn btn-indigo" onclick="showScreen('setup')"><svg viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4z"/></svg>Edit Streams</button>
+      <div class="card" style="padding:13px 18px">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+          <span style="font-size:var(--md);font-weight:600;flex:1">Master Timetable — All Classes Per Day</span>
+          <button class="btn bpu" onclick="openPrintDlg()"><svg viewBox="0 0 24 24"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>Print…</button>
         </div>
       </div>
-      <div class="card">
-        <div class="day-tabs" id="day-tabs"></div>
-        <div class="tt-scroll"><div id="master-grid"></div></div>
-      </div>
+      <div class="dtabs" id="dtabs"></div>
+      <div class="card"><div class="tt-scroll" id="master-grid"></div></div>
     </div>
 
     <!-- SUMMARY -->
     <div class="screen" id="screen-summary">
-      <div class="card"><div class="card-title">Overview</div><div class="summary-grid" id="sum-stats"></div></div>
-      <div class="card"><div class="card-title">Faculty load (hours/week)</div><div id="fac-load"></div></div>
-      <div class="card"><div class="card-title">Subject hours status</div><div id="sub-status"></div></div>
-      <div id="conflict-section"></div>
+      <div class="card"><div class="card-title">Overview</div><div class="sg3" id="sum-stats"></div></div>
+      <div class="card"><div class="card-title">Faculty teaching load</div><div id="fac-load"></div></div>
+      <div class="card"><div class="card-title">Subject periods status</div><div id="sub-status"></div></div>
+      <div id="conflicts"></div>
     </div>
 
   </div>
 </div>
-</div><!-- #app -->
+</div>
 
-<!-- Mobile bottom nav -->
-<nav class="bottomnav-mobile" id="bnav">
-  <button class="bnav-item active" id="bnav-home" onclick="showScreen('home')"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>Home</button>
-  <button class="bnav-item" id="bnav-timetable" onclick="showScreen('timetable')"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="3" x2="9" y2="9"/><line x1="15" y1="3" x2="15" y2="9"/></svg>Timetable</button>
-  <button class="bnav-item" id="bnav-master" onclick="showScreen('master')"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>Master</button>
-  <button class="bnav-item" id="bnav-setup" onclick="showScreen('setup')"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/></svg>Setup</button>
-  <button class="bnav-item" id="bnav-summary" onclick="showScreen('summary')"><svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>Summary</button>
+<!-- Mobile nav -->
+<nav class="bnav" id="bnav">
+  <button class="bni active" id="bnav-home" onclick="go('home')"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>Home</button>
+  <button class="bni" id="bnav-setup" onclick="go('setup')"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/></svg>Setup</button>
+  <button class="bni" id="bnav-timetable" onclick="go('timetable')"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="3" x2="9" y2="9"/><line x1="15" y1="3" x2="15" y2="9"/></svg>TT</button>
+  <button class="bni" id="bnav-master" onclick="go('master')"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>Master</button>
+  <button class="bni" id="bnav-summary" onclick="go('summary')"><svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>Summary</button>
 </nav>
 
 <!-- PRINT DIALOG -->
-<div class="modal-overlay" id="print-overlay" style="display:none" onclick="if(event.target===this)this.style.display='none'">
-  <div class="modal-box" onclick="event.stopPropagation()">
-    <div class="modal-title">Print Options</div>
-    <div class="modal-sub">Choose what to print</div>
-    <div class="print-option" onclick="execPrint('class')">
-      <div class="po-icon" style="background:#E3F0FF;color:var(--blue)"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="3" x2="9" y2="9"/><line x1="15" y1="3" x2="15" y2="9"/></svg></div>
-      <div><div class="po-title">Class Timetable</div><div class="po-sub">Weekly schedule for this class (slots as rows)</div></div>
-    </div>
-    <div class="print-option" onclick="execPrint('master')">
-      <div class="po-icon" style="background:#E8EAF6;color:var(--indigo)"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg></div>
-      <div><div class="po-title">Master Timetable</div><div class="po-sub">All streams &amp; classes — day-wise (slots as rows)</div></div>
-    </div>
-    <div class="print-option" onclick="execPrint('faculty')">
-      <div class="po-icon" style="background:#E8F5E9;color:var(--green)"><svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
-      <div><div class="po-title">Faculty-wise Timetable</div><div class="po-sub">Individual schedule for each faculty member</div></div>
-    </div>
-    <div class="print-option" onclick="execPrint('all')">
-      <div class="po-icon" style="background:#F3E5F5;color:var(--purple)"><svg viewBox="0 0 24 24"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg></div>
-      <div><div class="po-title">Print Everything</div><div class="po-sub">Class TT + Master TT + All Faculty TTs + Legend</div></div>
-    </div>
-    <button class="btn btn-secondary btn-full" onclick="document.getElementById('print-overlay').style.display='none'" style="margin-top:8px">Cancel</button>
+<div class="mo" id="pdlg" style="display:none" onclick="if(event.target===this)this.style.display='none'">
+  <div class="mb" onclick="event.stopPropagation()">
+    <div class="mt">Print Options</div>
+    <div class="ms">Choose what to print</div>
+    <div class="popt" onclick="execPrint('class')"><div class="popt-icon" style="background:var(--blue-lt);color:var(--blue)"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="3" x2="9" y2="9"/><line x1="15" y1="3" x2="15" y2="9"/></svg></div><div><div class="popt-title">All Class Timetables</div><div class="popt-sub">One page per class — days as rows, slots as columns</div></div></div>
+    <div class="popt" onclick="execPrint('master')"><div class="popt-icon" style="background:var(--indigo-lt);color:var(--indigo)"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg></div><div><div class="popt-title">Master Timetable</div><div class="popt-sub">All classes side-by-side — one page per day</div></div></div>
+    <div class="popt" onclick="execPrint('faculty')"><div class="popt-icon" style="background:var(--green-lt);color:var(--green)"><svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div><div><div class="popt-title">Faculty-wise Timetables</div><div class="popt-sub">Individual schedule for each faculty member</div></div></div>
+    <div class="popt" onclick="execPrint('all')"><div class="popt-icon" style="background:var(--purple-lt);color:var(--purple)"><svg viewBox="0 0 24 24"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg></div><div><div class="popt-title">Print Everything</div><div class="popt-sub">Class TTs + Master TT + Faculty TTs</div></div></div>
+    <button class="btn bs bfull" onclick="document.getElementById('pdlg').style.display='none'" style="margin-top:8px">Cancel</button>
   </div>
 </div>
 
 <!-- ASSIGN MODAL -->
-<div class="modal-overlay" id="assign-overlay" style="display:none" onclick="if(event.target===this)closeAssign()">
-  <div class="assign-modal" onclick="event.stopPropagation()">
-    <div class="assign-title" id="assign-title">Assign Period</div>
-    <label class="modal-label">Subject</label><select class="modal-sel" id="m-sub"></select>
-    <label class="modal-label">Faculty</label><select class="modal-sel" id="m-fac"></select>
-    <label class="modal-label">Room / Lab</label><select class="modal-sel" id="m-room"></select>
-    <div class="modal-btns">
-      <button class="btn btn-primary" style="flex:1" onclick="confirmAssign()">Assign</button>
-      <button class="btn btn-secondary" onclick="closeAssign()">Cancel</button>
+<div class="mo" id="adlg" style="display:none" onclick="if(event.target===this)closeA()">
+  <div class="mb" onclick="event.stopPropagation()">
+    <div class="mt" id="a-title">Assign Period</div>
+    <div class="ms" id="a-sub"></div>
+    <label class="ml">Subject</label><select class="msel" id="m-sub"></select>
+    <label class="ml">Faculty</label><select class="msel" id="m-fac"></select>
+    <label class="ml">Room / Lab</label><select class="msel" id="m-room"></select>
+    <div class="mbtns">
+      <button class="btn bp" style="flex:1" onclick="confirmA()">Assign</button>
+      <button class="btn bd" id="del-btn" onclick="deleteA()" style="display:none">Remove</button>
+      <button class="btn bs" onclick="closeA()">Cancel</button>
     </div>
   </div>
 </div>
 
 <script>
-// ═══ CONSTANTS ═══
+// ══ CONSTANTS ══
 const DAYS=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
-const CELL_COLORS=[
-  {bg:'#E3F0FF',text:'#0D3B82'},{bg:'#E8F5E9',text:'#1B5E20'},
-  {bg:'#FFF3E0',text:'#BF360C'},{bg:'#F3E5F5',text:'#4A148C'},
-  {bg:'#E0F2F1',text:'#004D40'},{bg:'#FCE4EC',text:'#880E4F'},
-  {bg:'#FFEBEE',text:'#B71C1C'},{bg:'#F9FBE7',text:'#558B2F'},
-  {bg:'#E8EAF6',text:'#1A237E'},{bg:'#FBE9E7',text:'#BF360C'},
+const COLS=[
+  {bg:'#DBEAFE',t:'#1E3A8A'},{bg:'#D1FAE5',t:'#064E3B'},{bg:'#FEF3C7',t:'#78350F'},
+  {bg:'#EDE9FE',t:'#3B0764'},{bg:'#FCE7F3',t:'#831843'},{bg:'#DCFCE7',t:'#14532D'},
+  {bg:'#FEE2E2',t:'#7F1D1D'},{bg:'#E0F2FE',t:'#0C4A6E'},{bg:'#F3E8FF',t:'#4C1D95'},
+  {bg:'#ECFDF5',t:'#022C22'},{bg:'#FFF7ED',t:'#431407'},{bg:'#F0FDF4',t:'#14532D'},
+  {bg:'#E0E7FF',t:'#1E1B4B'},{bg:'#FDF2F8',t:'#701A75'},
 ];
-const SK='gfgc_tt_v3';
+// Lab colour
+const LAB_BG='#E0F2F1', LAB_T='#004D40';
+const SK='gfgc_tt_v5';
 
-// ═══ STATE ═══
+// ══ STATE ══
 let S={
   college:'Govt. First Grade College, Chamarajanagar',
-  dept:'B.Sc. Physics V Sem',sem:'Odd Semester',year:'2025–26',
-  streams:[
-    {stream:'B.Sc.',section:'I Year',label:'BSc1'},{stream:'B.Sc.',section:'II Year',label:'BSc2'},{stream:'B.Sc.',section:'III Year',label:'BSc3'},
-    {stream:'B.A.',section:'I Year',label:'BA1'},{stream:'B.A.',section:'II Year',label:'BA2'},{stream:'B.A.',section:'III Year',label:'BA3'},
-    {stream:'B.Com.',section:'I Year',label:'BCom1'},{stream:'B.Com.',section:'II Year',label:'BCom2'},{stream:'B.Com.',section:'III Year',label:'BCom3'},
-  ],
-  subjects:[
-    {code:'PHY501',name:'Relativity & Electrodynamics',hrs:3,type:'theory'},
-    {code:'PHY502',name:'Nuclear & Particle Physics',hrs:3,type:'theory'},
-    {code:'PHY503',name:'Statistical Mechanics',hrs:3,type:'theory'},
-    {code:'PHY504',name:'Electronics',hrs:3,type:'theory'},
-    {code:'PHY5P1',name:'Physics Practical',hrs:4,type:'practical'},
-  ],
-  faculty:[
-    {name:'LOKESH G. N.',init:'LGN'},{name:'Dr. Kavitha S.',init:'KS'},
-    {name:'Prof. Rajan M.',init:'RM'},{name:'Dr. Anitha P.',init:'AP'},
-  ],
-  rooms:[{name:'Room 101',type:'classroom'},{name:'Room 102',type:'classroom'},{name:'Physics Lab',type:'lab'}],
-  slots:['8:00–9:00','9:00–10:00','10:00–11:00','11:00–12:00','12:00–1:00','2:00–3:00','3:00–4:00'],
-  timetable:{},masterTT:{},
+  sem:'Odd Semester', year:'2025–26',
+  classes:[], slots:[], faculty:[], rooms:[], subjects:[],
+  timetable:{}
 };
-let pendingCell=null,pendingMaster=null,masterDay='Monday',deferredPrompt=null;
+let activeClass=null, masterDay='Monday', pendingA=null, deferredPrompt=null;
+const uid=()=>Math.random().toString(36).slice(2,8);
 
-// ═══ PERSIST ═══
+// ══ PERSIST ══
 function save(){try{localStorage.setItem(SK,JSON.stringify(S));}catch(e){}}
 function load(){try{const d=localStorage.getItem(SK);if(d)Object.assign(S,JSON.parse(d));}catch(e){}}
 
-// ═══ NAV ═══
-function showScreen(id){
+// ══ DEFAULTS — pre-loaded from actual B.Sc. timetable ══
+function loadDefSlots(){
+  S.slots=[
+    {id:uid(),from:'9:00',to:'10:00',label:'9:00–10:00',type:'theory'},
+    {id:uid(),from:'10:00',to:'11:00',label:'10:00–11:00',type:'theory'},
+    {id:uid(),from:'11:00',to:'12:00',label:'11:00–12:00',type:'theory'},
+    {id:uid(),from:'12:00',to:'1:00',label:'12:00–1:00',type:'theory'},
+    {id:uid(),from:'1:00',to:'1:30',label:'1:00–1:30 LUNCH',type:'lunch'},
+    {id:uid(),from:'1:30',to:'2:30',label:'1:30–2:30',type:'practical'},
+    {id:uid(),from:'2:30',to:'3:30',label:'2:30–3:30',type:'practical'},
+    {id:uid(),from:'3:30',to:'4:30',label:'3:30–4:30',type:'practical'},
+    {id:uid(),from:'4:30',to:'5:30',label:'4:30–5:30',type:'practical'},
+  ];
+  save();renderSetup();toast('B.Sc. time slots loaded ✓');
+}
+
+function loadDefClasses(){
+  S.classes=[
+    {id:uid(),stream:'B.Sc.',year:'I Year',label:'BSc1'},
+    {id:uid(),stream:'B.Sc.',year:'II Year',label:'BSc2'},
+    {id:uid(),stream:'B.Sc.',year:'III Year',label:'BSc3'},
+  ];
+  save();renderSetup();toast('B.Sc. classes loaded ✓');
+}
+
+// Pre-load the actual B.Sc. timetable from GFGC Chamarajanagar 2025-26 Odd Sem
+function loadBScTimetable(){
+  // Faculty: GNL=Lokesh G.N., NGS=N.G.S., CN=C.N., GF2=GF2, PM=P.M., PC=P.C.
+  // Ensure faculty exist
+  const facMap={};
+  [
+    {init:'GNL',name:'LOKESH G. N.',dept:'Physics'},
+    {init:'NGS',name:'N. G. S.',dept:'Physics'},
+    {init:'CN',name:'C. N.',dept:'Physics'},
+    {init:'GF2',name:'G. F. 2',dept:'Physics'},
+    {init:'PM',name:'P. M.',dept:'Mathematics'},
+    {init:'PC',name:'P. C.',dept:'Chemistry'},
+  ].forEach(f=>{
+    let existing=S.faculty.find(x=>x.init===f.init);
+    if(!existing){existing={id:uid(),...f,maxPeriods:0};S.faculty.push(existing);}
+    facMap[f.init]=existing.id;
+  });
+
+  // Ensure classes exist
+  const clsMap={};
+  [
+    {stream:'B.Sc.',year:'I Year',label:'BSc1'},
+    {stream:'B.Sc.',year:'II Year',label:'BSc2'},
+    {stream:'B.Sc.',year:'III Year',label:'BSc3'},
+  ].forEach(c=>{
+    let existing=S.classes.find(x=>x.label===c.label);
+    if(!existing){existing={id:uid(),...c};S.classes.push(existing);}
+    clsMap[c.label]=existing.id;
+  });
+
+  // Ensure rooms
+  const rmMap={};
+  [
+    {name:'Classroom',type:'classroom'},
+    {name:'Physics Lab',type:'lab'},
+    {name:'Chemistry Lab',type:'lab'},
+    {name:'Maths Lab',type:'lab'},
+  ].forEach(r=>{
+    let existing=S.rooms.find(x=>x.name===r.name);
+    if(!existing){existing={id:uid(),...r};S.rooms.push(existing);}
+    rmMap[r.name]=existing.id;
+  });
+
+  // Build slot index (theory slots: 0-3 = 9-10,10-11,11-12,12-1; lunch=4; prac: 5-8=1:30-5:30)
+  // We need slot IDs by index
+  if(S.slots.length<9) loadDefSlots();
+  const slotIds=S.slots.map(s=>s.id);
+
+  // Helper: assign a cell
+  function setCell(classLabel,day,slotIdx,{subCode,facInit,isLab}){
+    const classId=clsMap[classLabel];
+    if(!classId)return;
+    const facId=facMap[facInit]||facMap['GNL'];
+    const roomId=isLab?(facInit==='PC'?rmMap['Chemistry Lab']:facInit==='PM'?rmMap['Maths Lab']:rmMap['Physics Lab']):rmMap['Classroom'];
+    // find or create subject
+    const subKey=`${classLabel}_${subCode}`;
+    let sub=S.subjects.find(s=>s.classId===classId&&s.code===subCode);
+    if(!sub){
+      const typeGuess=isLab||subCode.includes('LAB')?'practical':'theory';
+      sub={id:uid(),classId,name:subCode2Name(subCode),code:subCode,type:typeGuess,facultyId:facId,periodsPerWeek:3};
+      S.subjects.push(sub);
+    }
+    S.timetable[`${classId}_${day}_${slotIdx}`]={subjectId:sub.id,facultyId:facId,roomId:roomId||rmMap['Classroom']};
+  }
+
+  function subCode2Name(code){
+    const map={PHY:'Physics',CHE:'Chemistry','CHE/CS':'Chemistry/Comp.Sci',MAT:'Mathematics',ENG:'English',KAN:'Kannada','EVS/IC':'EVS / Indian Constitution','PHY(EL)':'Physics (Elective)','Cyber Security':'Cyber Security','MAT/CHE':'Mathematics/Chemistry'};
+    return map[code]||code;
+  }
+
+  // Clear existing timetable for BSc classes
+  [clsMap['BSc1'],clsMap['BSc2'],clsMap['BSc3']].forEach(cid=>{
+    if(cid) Object.keys(S.timetable).filter(k=>k.startsWith(cid+'_')).forEach(k=>delete S.timetable[k]);
+  });
+
+  // ── MONDAY ──
+  setCell('BSc1','Monday',1,{subCode:'PHY',facInit:'GNL'});
+  setCell('BSc1','Monday',2,{subCode:'CHE/CS',facInit:'GNL'});
+  setCell('BSc1','Monday',3,{subCode:'ENG',facInit:'GNL'});
+  setCell('BSc1','Monday',5,{subCode:'PHY',facInit:'GNL',isLab:true});
+  setCell('BSc1','Monday',6,{subCode:'PHY',facInit:'GNL',isLab:true});
+  setCell('BSc1','Monday',7,{subCode:'MAT',facInit:'PM'});
+  setCell('BSc2','Monday',1,{subCode:'ENG',facInit:'GNL'});
+  setCell('BSc2','Monday',2,{subCode:'MAT',facInit:'PM'});
+  setCell('BSc2','Monday',3,{subCode:'CHE',facInit:'PC'});
+  setCell('BSc2','Monday',5,{subCode:'CHE',facInit:'PC',isLab:true});
+  setCell('BSc2','Monday',6,{subCode:'CHE',facInit:'PC',isLab:true});
+  setCell('BSc2','Monday',7,{subCode:'CHE',facInit:'PC',isLab:true});
+  setCell('BSc3','Monday',1,{subCode:'MAT/CHE',facInit:'PM'});
+  setCell('BSc3','Monday',2,{subCode:'PHY',facInit:'NGS'});
+  setCell('BSc3','Monday',3,{subCode:'MAT/CHE',facInit:'PM'});
+  setCell('BSc3','Monday',5,{subCode:'Cyber Security',facInit:'GNL'});
+  setCell('BSc3','Monday',6,{subCode:'Cyber Security',facInit:'GNL'});
+
+  // ── TUESDAY ──
+  setCell('BSc1','Tuesday',1,{subCode:'KAN',facInit:'GNL'});
+  setCell('BSc1','Tuesday',2,{subCode:'CHE/CS',facInit:'PC'});
+  setCell('BSc1','Tuesday',3,{subCode:'ENG',facInit:'GNL'});
+  setCell('BSc1','Tuesday',5,{subCode:'MAT',facInit:'PM'});
+  setCell('BSc2','Tuesday',1,{subCode:'PHY(EL)',facInit:'GF2'});
+  setCell('BSc2','Tuesday',2,{subCode:'ENG',facInit:'GNL'});
+  setCell('BSc2','Tuesday',3,{subCode:'PHY',facInit:'NGS'});
+  setCell('BSc2','Tuesday',5,{subCode:'MAT',facInit:'PM',isLab:true});
+  setCell('BSc2','Tuesday',6,{subCode:'MAT',facInit:'PM',isLab:true});
+  setCell('BSc2','Tuesday',7,{subCode:'MAT',facInit:'PM',isLab:true});
+  setCell('BSc3','Tuesday',1,{subCode:'MAT/CHE',facInit:'PM'});
+  setCell('BSc3','Tuesday',2,{subCode:'PHY',facInit:'GNL'});
+  setCell('BSc3','Tuesday',3,{subCode:'MAT/CHE',facInit:'PM'});
+  setCell('BSc3','Tuesday',5,{subCode:'PHY',facInit:'GNL',isLab:true});
+  setCell('BSc3','Tuesday',6,{subCode:'PHY',facInit:'GNL',isLab:true});
+  setCell('BSc3','Tuesday',7,{subCode:'CHE',facInit:'PC'});
+
+  // ── WEDNESDAY ──
+  setCell('BSc1','Wednesday',1,{subCode:'MAT',facInit:'PM'});
+  setCell('BSc1','Wednesday',2,{subCode:'PHY',facInit:'NGS'});
+  setCell('BSc1','Wednesday',3,{subCode:'ENG',facInit:'GNL'});
+  setCell('BSc1','Wednesday',5,{subCode:'PHY',facInit:'GF2',isLab:true});
+  setCell('BSc1','Wednesday',6,{subCode:'PHY',facInit:'GF2',isLab:true});
+  setCell('BSc1','Wednesday',7,{subCode:'MAT',facInit:'PM'});
+  setCell('BSc2','Wednesday',1,{subCode:'PHY',facInit:'NGS'});
+  setCell('BSc2','Wednesday',2,{subCode:'KAN',facInit:'GNL'});
+  setCell('BSc2','Wednesday',3,{subCode:'MAT',facInit:'PM'});
+  setCell('BSc2','Wednesday',5,{subCode:'KAN',facInit:'GNL'});
+  setCell('BSc2','Wednesday',6,{subCode:'PHY(EL)',facInit:'GNL'});
+  setCell('BSc3','Wednesday',1,{subCode:'MAT/CHE',facInit:'PM'});
+  setCell('BSc3','Wednesday',2,{subCode:'PHY',facInit:'CN'});
+  setCell('BSc3','Wednesday',3,{subCode:'Cyber Security',facInit:'GNL'});
+  setCell('BSc3','Wednesday',5,{subCode:'PHY',facInit:'NGS',isLab:true});
+  setCell('BSc3','Wednesday',6,{subCode:'PHY',facInit:'NGS',isLab:true});
+  setCell('BSc3','Wednesday',7,{subCode:'CHE',facInit:'PC'});
+
+  // ── THURSDAY ──
+  setCell('BSc1','Thursday',1,{subCode:'KAN',facInit:'GNL'});
+  setCell('BSc1','Thursday',2,{subCode:'CHE/CS',facInit:'PC'});
+  setCell('BSc1','Thursday',3,{subCode:'EVS/IC',facInit:'GNL'});
+  setCell('BSc1','Thursday',5,{subCode:'CHE/CS',facInit:'PC',isLab:true});
+  setCell('BSc1','Thursday',6,{subCode:'CHE/CS',facInit:'PC',isLab:true});
+  // II BSc Thursday: LAB all morning
+  setCell('BSc2','Thursday',0,{subCode:'PHY',facInit:'NGS',isLab:true});
+  setCell('BSc2','Thursday',1,{subCode:'PHY',facInit:'NGS',isLab:true});
+  setCell('BSc2','Thursday',2,{subCode:'PHY',facInit:'NGS',isLab:true});
+  setCell('BSc2','Thursday',3,{subCode:'PHY',facInit:'NGS',isLab:true});
+  setCell('BSc2','Thursday',5,{subCode:'ENG',facInit:'GNL'});
+  setCell('BSc2','Thursday',6,{subCode:'PHY(EL)',facInit:'NGS'});
+  setCell('BSc2','Thursday',7,{subCode:'KAN',facInit:'GNL'});
+  setCell('BSc3','Thursday',1,{subCode:'MAT/CHE',facInit:'PM'});
+  setCell('BSc3','Thursday',2,{subCode:'PHY',facInit:'GNL'});
+  setCell('BSc3','Thursday',3,{subCode:'MAT/CHE',facInit:'PM'});
+  setCell('BSc3','Thursday',5,{subCode:'PHY',facInit:'GNL',isLab:true});
+  setCell('BSc3','Thursday',6,{subCode:'PHY',facInit:'GNL',isLab:true});
+  setCell('BSc3','Thursday',7,{subCode:'MAT',facInit:'PM'});
+
+  // ── FRIDAY ──
+  setCell('BSc1','Friday',1,{subCode:'CHE/CS',facInit:'PC'});
+  setCell('BSc1','Friday',2,{subCode:'PHY',facInit:'CN'});
+  setCell('BSc1','Friday',3,{subCode:'MAT',facInit:'PM'});
+  setCell('BSc1','Friday',5,{subCode:'KAN',facInit:'GNL'});
+  setCell('BSc1','Friday',6,{subCode:'EVS/IC',facInit:'GNL'});
+  setCell('BSc2','Friday',1,{subCode:'CHE',facInit:'PC'});
+  setCell('BSc2','Friday',2,{subCode:'PHY',facInit:'GNL'});
+  setCell('BSc2','Friday',3,{subCode:'MAT',facInit:'PM'});
+  setCell('BSc2','Friday',5,{subCode:'PHY(EL)',facInit:'GNL'});
+  setCell('BSc2','Friday',6,{subCode:'ENG',facInit:'GNL'});
+  setCell('BSc2','Friday',7,{subCode:'CHE',facInit:'PC'});
+  setCell('BSc3','Friday',1,{subCode:'PHY',facInit:'NGS'});
+  setCell('BSc3','Friday',2,{subCode:'MAT/CHE',facInit:'PM'});
+  setCell('BSc3','Friday',3,{subCode:'PHY',facInit:'NGS'});
+  setCell('BSc3','Friday',5,{subCode:'PHY',facInit:'NGS',isLab:true});
+  setCell('BSc3','Friday',6,{subCode:'PHY',facInit:'NGS',isLab:true});
+  setCell('BSc3','Friday',7,{subCode:'MAT',facInit:'PM'});
+
+  // ── SATURDAY ──
+  setCell('BSc1','Saturday',1,{subCode:'KAN',facInit:'GNL'});
+  setCell('BSc1','Saturday',2,{subCode:'PHY',facInit:'GNL'});
+  setCell('BSc1','Saturday',3,{subCode:'MAT',facInit:'PM'});
+  setCell('BSc1','Saturday',5,{subCode:'ENG',facInit:'GNL'});
+  setCell('BSc1','Saturday',6,{subCode:'EVS/IC',facInit:'GNL'});
+  setCell('BSc2','Saturday',1,{subCode:'CHE',facInit:'PC'});
+  setCell('BSc2','Saturday',2,{subCode:'KAN',facInit:'GNL'});
+  setCell('BSc2','Saturday',3,{subCode:'MAT',facInit:'PM'});
+  setCell('BSc2','Saturday',5,{subCode:'PHY',facInit:'CN'});
+  setCell('BSc3','Saturday',1,{subCode:'Cyber Security',facInit:'GNL'});
+  setCell('BSc3','Saturday',2,{subCode:'PHY',facInit:'NGS'});
+  setCell('BSc3','Saturday',3,{subCode:'PHY',facInit:'GNL'});
+
+  save();renderSetup();renderHome();toast('B.Sc. 2025-26 Odd Sem timetable loaded ✓');
+}
+
+// ══ NAV ══
+function go(id){
   document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
-  document.querySelectorAll('.nav-link,.bnav-item').forEach(b=>b.classList.remove('active'));
+  document.querySelectorAll('.nav-link,.bni').forEach(b=>b.classList.remove('active'));
   document.getElementById('screen-'+id).classList.add('active');
-  ['snav-','bnav-'].forEach(p=>{const el=document.getElementById(p+id);if(el)el.classList.add('active');});
-  const T={home:'Dashboard',setup:'Setup',timetable:'Class Timetable',master:'Master Timetable',summary:'Summary & Load'};
-  document.getElementById('topbar-title').textContent=T[id]||'';
-  document.getElementById('main-content').scrollTop=0;
+  ['snav-','bnav-'].forEach(p=>{const e=document.getElementById(p+id);if(e)e.classList.add('active');});
+  const T={home:'Dashboard',setup:'Setup',timetable:'Class Timetable',master:'Master Timetable',summary:'Summary'};
+  document.getElementById('ttl').textContent=T[id]||'';
+  document.getElementById('content').scrollTop=0;
   if(id==='home')renderHome();
   if(id==='setup')renderSetup();
-  if(id==='timetable')renderTT();
-  if(id==='master')renderMaster();
+  if(id==='timetable')renderTTScreen();
+  if(id==='master')renderMasterScreen();
   if(id==='summary')renderSummary();
 }
 
-// ═══ SETUP ═══
-function saveDept(){
-  S.college=document.getElementById('college-name').value.trim()||S.college;
-  S.dept=document.getElementById('dept-input').value.trim()||S.dept;
-  S.sem=document.getElementById('sem-input').value;
-  S.year=document.getElementById('year-input').value.trim()||S.year;
-  save();toast('Details saved ✓');document.getElementById('sl-college').textContent=S.college;
-}
-function addStream(){
-  const s=document.getElementById('str-stream').value,sec=document.getElementById('str-section').value.trim();
-  if(!sec){toast('Enter section/year');return;}
-  const lbl=document.getElementById('str-label').value.trim()||s.replace(/\./g,'')+sec.replace(/\s/g,'');
-  S.streams.push({stream:s,section:sec,label:lbl});
-  document.getElementById('str-section').value='';document.getElementById('str-label').value='';
-  save();renderSetup();
-}
-function loadDefaultStreams(){
-  S.streams=[
-    {stream:'B.Sc.',section:'I Year',label:'BSc1'},{stream:'B.Sc.',section:'II Year',label:'BSc2'},{stream:'B.Sc.',section:'III Year',label:'BSc3'},
-    {stream:'B.A.',section:'I Year',label:'BA1'},{stream:'B.A.',section:'II Year',label:'BA2'},{stream:'B.A.',section:'III Year',label:'BA3'},
-    {stream:'B.Com.',section:'I Year',label:'BCom1'},{stream:'B.Com.',section:'II Year',label:'BCom2'},{stream:'B.Com.',section:'III Year',label:'BCom3'},
-    {stream:'B.B.A.',section:'I Year',label:'BBA1'},{stream:'B.B.A.',section:'II Year',label:'BBA2'},{stream:'B.B.A.',section:'III Year',label:'BBA3'},
-  ];
-  save();renderSetup();toast('Default streams loaded ✓');
-}
-function addSubject(){
-  const name=document.getElementById('sub-name').value.trim();if(!name){toast('Enter name');return;}
-  S.subjects.push({code:document.getElementById('sub-code').value.trim(),name,hrs:parseInt(document.getElementById('sub-hrs').value)||3,type:document.getElementById('sub-type').value});
-  document.getElementById('sub-name').value='';document.getElementById('sub-code').value='';document.getElementById('sub-hrs').value='';
-  save();renderSetup();toast('Subject added ✓');
-}
-function addFaculty(){
-  const name=document.getElementById('fac-name').value.trim();if(!name){toast('Enter name');return;}
-  const init=document.getElementById('fac-init').value.trim()||name.split(' ').map(x=>x[0]||'').join('').toUpperCase();
-  S.faculty.push({name,init});document.getElementById('fac-name').value='';document.getElementById('fac-init').value='';
-  save();renderSetup();toast('Faculty added ✓');
-}
-function addRoom(){
-  const name=document.getElementById('room-name').value.trim();if(!name){toast('Enter name');return;}
-  S.rooms.push({name,type:document.getElementById('room-type').value});document.getElementById('room-name').value='';
-  save();renderSetup();toast('Room added ✓');
+// ══ SETUP ACTIONS ══
+function saveCol(){
+  S.college=document.getElementById('i-col').value.trim()||S.college;
+  S.sem=document.getElementById('i-sem').value;
+  S.year=document.getElementById('i-yr').value.trim()||S.year;
+  document.getElementById('sl-col').textContent=S.college;
+  document.getElementById('h-col').textContent=S.college;
+  document.getElementById('h-sem').textContent=S.sem+' · '+S.year;
+  save();toast('Saved ✓');
 }
 function addSlot(){
-  const f=document.getElementById('slot-from').value.trim(),t=document.getElementById('slot-to').value.trim();
+  const f=document.getElementById('sl-f').value.trim(),t=document.getElementById('sl-t').value.trim();
   if(!f||!t){toast('Enter from & to');return;}
-  S.slots.push(f+'–'+t);document.getElementById('slot-from').value='';document.getElementById('slot-to').value='';
+  const lb=document.getElementById('sl-l').value.trim()||f+'–'+t;
+  const tp=document.getElementById('sl-tp').value;
+  S.slots.push({id:uid(),from:f,to:t,label:lb,type:tp});
+  document.getElementById('sl-f').value='';document.getElementById('sl-t').value='';document.getElementById('sl-l').value='';
   save();renderSetup();
 }
-function loadDefaultSlots(){
-  S.slots=['8:00–9:00','9:00–10:00','10:00–11:00','11:00–12:00','12:00–1:00','2:00–3:00','3:00–4:00'];
-  save();renderSetup();toast('Default slots loaded ✓');
+function removeSlot(id){S.slots=S.slots.filter(s=>s.id!==id);save();renderSetup();}
+function addClass(){
+  const stream=document.getElementById('cl-s').value,year=document.getElementById('cl-y').value.trim();
+  if(!year){toast('Enter year/section');return;}
+  const label=document.getElementById('cl-lb').value.trim()||(stream.replace(/\./g,'')+year.replace(/\s/g,''));
+  S.classes.push({id:uid(),stream,year,label});
+  document.getElementById('cl-y').value='';document.getElementById('cl-lb').value='';
+  save();renderSetup();
 }
-function removeStream(i){S.streams.splice(i,1);save();renderSetup();}
-function removeSubject(i){S.subjects.splice(i,1);save();renderSetup();}
-function removeFaculty(i){S.faculty.splice(i,1);save();renderSetup();}
-function removeRoom(i){S.rooms.splice(i,1);save();renderSetup();}
-function removeSlot(i){S.slots.splice(i,1);save();renderSetup();}
+function removeClass(id){S.classes=S.classes.filter(c=>c.id!==id);save();renderSetup();}
+function addRoom(){
+  const name=document.getElementById('rm-n').value.trim();
+  if(!name){toast('Enter name');return;}
+  S.rooms.push({id:uid(),name,type:document.getElementById('rm-t').value});
+  document.getElementById('rm-n').value='';save();renderSetup();toast('Added ✓');
+}
+function removeRoom(id){S.rooms=S.rooms.filter(r=>r.id!==id);save();renderSetup();}
+function addFaculty(){
+  const name=document.getElementById('fc-n').value.trim();
+  if(!name){toast('Enter name');return;}
+  const init=document.getElementById('fc-i').value.trim()||name.split(' ').map(x=>x[0]||'').join('').toUpperCase();
+  S.faculty.push({id:uid(),name,init,dept:document.getElementById('fc-d').value.trim(),maxPeriods:parseInt(document.getElementById('fc-m').value)||0});
+  document.getElementById('fc-n').value='';document.getElementById('fc-i').value='';document.getElementById('fc-d').value='';document.getElementById('fc-m').value='';
+  save();renderSetup();toast('Added ✓');
+}
+function removeFaculty(id){S.faculty=S.faculty.filter(f=>f.id!==id);save();renderSetup();}
+function addSubject(){
+  const classId=document.getElementById('sb-cl').value;
+  const name=document.getElementById('sb-n').value.trim();
+  const facultyId=document.getElementById('sb-fc').value;
+  if(!classId){toast('Select a class');return;}
+  if(!name){toast('Enter subject name');return;}
+  if(!facultyId){toast('Select faculty');return;}
+  S.subjects.push({id:uid(),classId,name,code:document.getElementById('sb-c').value.trim(),type:document.getElementById('sb-tp').value,facultyId,periodsPerWeek:parseInt(document.getElementById('sb-p').value)||3});
+  document.getElementById('sb-n').value='';document.getElementById('sb-c').value='';document.getElementById('sb-p').value='';
+  save();renderSetup();toast('Subject assignment added ✓');
+}
+function removeSubject(id){S.subjects=S.subjects.filter(s=>s.id!==id);save();renderSetup();}
+
 function renderSetup(){
-  document.getElementById('college-name').value=S.college;
-  document.getElementById('dept-input').value=S.dept;
-  document.getElementById('sem-input').value=S.sem;
-  document.getElementById('year-input').value=S.year;
-  document.getElementById('stream-chips').innerHTML=S.streams.map((s,i)=>
-    `<span class="chip c-indigo">${s.stream} ${s.section} <small>(${s.label})</small> <span class="chip-del" onclick="removeStream(${i})">×</span></span>`).join('');
-  document.getElementById('sub-chips').innerHTML=S.subjects.map((s,i)=>
-    `<span class="chip c-blue">${s.code?s.code+' · ':''}${s.name} (${s.hrs}h) <span class="chip-del" onclick="removeSubject(${i})">×</span></span>`).join('');
-  document.getElementById('fac-chips').innerHTML=S.faculty.map((f,i)=>
-    `<span class="chip c-green">${f.init} – ${f.name} <span class="chip-del" onclick="removeFaculty(${i})">×</span></span>`).join('');
-  document.getElementById('room-chips').innerHTML=S.rooms.map((r,i)=>
-    `<span class="chip c-amber">${r.name} (${r.type}) <span class="chip-del" onclick="removeRoom(${i})">×</span></span>`).join('');
-  document.getElementById('slot-chips').innerHTML=S.slots.map((s,i)=>
-    `<span class="chip c-purple">${s} <span class="chip-del" onclick="removeSlot(${i})">×</span></span>`).join('');
+  document.getElementById('i-col').value=S.college;
+  document.getElementById('i-sem').value=S.sem;
+  document.getElementById('i-yr').value=S.year;
+
+  const slotColors={theory:'cbl',practical:'cam',lunch:'cpu'};
+  document.getElementById('slot-chips').innerHTML=S.slots.map(s=>
+    `<span class="chip ${slotColors[s.type]||'cbl'}">${s.label} <span class="chip ${s.type==='lunch'?'cpu':s.type==='practical'?'cam':'cbl'}" style="font-size:10px;padding:1px 5px">${s.type}</span> <span class="cdel" onclick="removeSlot('${s.id}')">×</span></span>`
+  ).join('');
+  document.getElementById('class-chips').innerHTML=S.classes.map(c=>
+    `<span class="chip cin">${c.stream} ${c.year} (${c.label}) <span class="cdel" onclick="removeClass('${c.id}')">×</span></span>`
+  ).join('');
+  document.getElementById('room-chips').innerHTML=S.rooms.map(r=>
+    `<span class="chip cam">${r.name} (${r.type}) <span class="cdel" onclick="removeRoom('${r.id}')">×</span></span>`
+  ).join('');
+  document.getElementById('fac-chips').innerHTML=S.faculty.map(f=>
+    `<span class="chip cgr">${f.init} – ${f.name}${f.dept?' | '+f.dept:''}${f.maxPeriods?' | max '+f.maxPeriods+'p':''} <span class="cdel" onclick="removeFaculty('${f.id}')">×</span></span>`
+  ).join('');
+
+  const sbCl=document.getElementById('sb-cl');
+  sbCl.innerHTML=S.classes.length?S.classes.map(c=>`<option value="${c.id}">${c.stream} ${c.year} (${c.label})</option>`).join(''):'<option value="">— add classes first —</option>';
+  const sbFc=document.getElementById('sb-fc');
+  sbFc.innerHTML=S.faculty.length?S.faculty.map(f=>`<option value="${f.id}">${f.init} – ${f.name}</option>`).join(''):'<option value="">— add faculty first —</option>';
+
+  const sw=document.getElementById('sub-tbl');
+  if(!S.subjects.length){sw.innerHTML='<p style="color:var(--muted);font-size:var(--sm);padding:6px 0">No subject assignments yet.</p>';return;}
+  let h=`<table class="stbl"><thead><tr><th>Class</th><th>Subject</th><th>Code</th><th>Type</th><th>Faculty</th><th>Periods/wk</th><th></th></tr></thead><tbody>`;
+  S.subjects.forEach(sub=>{
+    const cls=S.classes.find(c=>c.id===sub.classId)||{stream:'?',year:''};
+    const fac=S.faculty.find(f=>f.id===sub.facultyId)||{name:'?',init:'?'};
+    h+=`<tr><td>${cls.stream} ${cls.year}</td><td><strong>${sub.name}</strong></td><td>${sub.code||'—'}</td>
+      <td><span class="tbadge ${sub.type==='theory'?'tthy':'tpra'}">${sub.type}</span></td>
+      <td>${fac.init} – ${fac.name}</td><td style="text-align:center">${sub.periodsPerWeek}</td>
+      <td><button class="btn bd" style="padding:3px 9px;font-size:11px" onclick="removeSubject('${sub.id}')">Remove</button></td></tr>`;
+  });
+  h+=`</tbody></table>`;
+  sw.innerHTML=h;
 }
 
-// ═══ TIMETABLE — days=rows, slots=cols ═══
-function cc(subName){const i=S.subjects.findIndex(s=>s.name===subName);return CELL_COLORS[(i>=0?i:0)%CELL_COLORS.length];}
-function renderTT(){
-  document.getElementById('tt-dept-label').textContent=S.dept+' · '+S.sem+' · '+S.year;
-  // days as rows, slots as top-row columns
-  let h=`<thead><tr><th class="slot-hd">Day</th>`;
-  S.slots.forEach(slot=>{h+=`<th>${slot}</th>`;});
+// ══ COLOUR HELPER ══
+function sc(subId){
+  // lab subjects get teal
+  const sub=S.subjects.find(s=>s.id===subId);
+  if(sub&&sub.type==='practical') return {bg:LAB_BG,t:LAB_T};
+  const idx=S.subjects.filter(s=>s.type!=='practical').findIndex(s=>s.id===subId);
+  return COLS[(idx>=0?idx:0)%COLS.length];
+}
+
+// ══ CLASS TT SCREEN ══
+function renderTTScreen(){
+  const tabsEl=document.getElementById('ctabs');
+  if(!S.classes.length){tabsEl.innerHTML='<p style="color:var(--muted);font-size:var(--sm)">No classes — go to Setup.</p>';document.getElementById('ttt').innerHTML='';return;}
+  if(!activeClass||!S.classes.find(c=>c.id===activeClass)) activeClass=S.classes[0].id;
+  tabsEl.innerHTML=S.classes.map(c=>`<button class="ctab ${c.id===activeClass?'active':''}" onclick="setAC('${c.id}',this)">${c.stream} ${c.year}</button>`).join('');
+  renderClassTT(activeClass);
+}
+function setAC(id,el){
+  activeClass=id;
+  document.querySelectorAll('.ctab').forEach(b=>b.classList.remove('active'));
+  el.classList.add('active');
+  renderClassTT(id);
+}
+
+function renderClassTT(classId){
+  if(!S.slots.length){document.getElementById('ttt').innerHTML='<tr><td style="color:var(--muted);padding:14px">Add time slots in Setup first.</td></tr>';return;}
+  const theorySlots=S.slots.filter(s=>s.type!=='lunch');
+
+  // Header: day label col + one col per slot (skip lunch in headers but show as merged cell)
+  let h=`<thead><tr><th class="dhd">Day</th>`;
+  S.slots.forEach(sl=>{
+    if(sl.type==='lunch') h+=`<th style="background:#FFF9C4;color:#795500;font-size:10px;padding:5px 3px;min-width:28px">LUNCH</th>`;
+    else h+=`<th>${sl.label}<br><span style="font-size:10px;font-weight:400;opacity:.7">${sl.type}</span></th>`;
+  });
   h+=`</tr></thead><tbody>`;
+
   DAYS.forEach(day=>{
-    h+=`<tr><th class="slot-hd">${day}</th>`;
-    S.slots.forEach((slot,si)=>{
-      const key=`${day}_${si}`,cell=S.timetable[key];
+    h+=`<tr><th class="dhd">${day}</th>`;
+    S.slots.forEach((sl,si)=>{
+      if(sl.type==='lunch'){h+=`<td><div class="lunch-cell">LUNCH</div></td>`;return;}
+      const key=`${classId}_${day}_${si}`;
+      const cell=S.timetable[key];
       if(cell){
-        const {bg,text}=cc(cell.subject);
-        const sh=cell.subject.length>15?cell.subject.substring(0,14)+'…':cell.subject;
-        h+=`<td class="tt-cell" onclick="openAssign('${day}',${si})">
-          <div class="ci" style="background:${bg}">
-            <button class="ci-del" style="color:${text}" onclick="event.stopPropagation();deleteCell('${day}',${si})">×</button>
-            <span class="ci-sub" style="color:${text}">${sh}</span>
-            <span class="ci-fac" style="color:${text}">${cell.faculty.split(' ')[0]}</span>
-            <span class="ci-room" style="color:${text}">${cell.room}</span>
+        const sub=S.subjects.find(s=>s.id===cell.subjectId)||{name:'?',type:'theory'};
+        const fac=S.faculty.find(f=>f.id===cell.facultyId)||{init:'?'};
+        const room=S.rooms.find(r=>r.id===cell.roomId)||{name:''};
+        const {bg,t}=sc(cell.subjectId);
+        const isLab=sub.type==='practical';
+        const sn=sub.name.length>13?sub.name.substring(0,12)+'…':sub.name;
+        h+=`<td class="tcell" onclick="openA('${classId}','${day}',${si})">
+          <div class="ci" style="background:${bg}${isLab?';border:2px solid '+t:''}">
+            <button class="ci-del" style="color:${t}" onclick="event.stopPropagation();delCell('${classId}','${day}',${si})">×</button>
+            <span class="ci-sub" style="color:${t}">${sn}</span>
+            <span class="ci-fac" style="color:${t}">${fac.init}</span>
+            ${room.name?`<span class="ci-room" style="color:${t}">${room.name}</span>`:''}
           </div></td>`;
       }else{
-        h+=`<td class="tt-cell" onclick="openAssign('${day}',${si})"><div class="ci empty"><span class="ci-plus">+</span></div></td>`;
+        h+=`<td class="tcell" onclick="openA('${classId}','${day}',${si})"><div class="ci empty"><span class="ci-plus">+</span></div></td>`;
       }
     });
     h+=`</tr>`;
   });
   h+=`</tbody>`;
-  document.getElementById('tt-table').innerHTML=h;
-  document.getElementById('tt-legend').innerHTML=S.subjects.map((s,i)=>{
-    const {bg,text}=CELL_COLORS[i%CELL_COLORS.length];
-    return `<span class="leg"><span class="leg-dot" style="background:${bg};border:1.5px solid ${text}"></span>${s.name}</span>`;
+  document.getElementById('ttt').innerHTML=h;
+
+  const classSubs=S.subjects.filter(s=>s.classId===classId);
+  document.getElementById('tt-leg').innerHTML=classSubs.map(s=>{
+    const {bg,t}=sc(s.id);
+    const fac=S.faculty.find(f=>f.id===s.facultyId)||{init:'?'};
+    return `<span class="leg"><span class="leg-dot" style="background:${bg};border:1.5px solid ${t}"></span>${s.name} (${fac.init})</span>`;
   }).join('');
 }
-function openAssign(day,si){
-  pendingCell={day,si};pendingMaster=null;
-  const ex=S.timetable[`${day}_${si}`];
-  fillAssignModal(ex);
-  document.getElementById('assign-title').textContent=`${day} · ${S.slots[si]}`;
-  document.getElementById('assign-overlay').style.display='flex';
-}
-function fillAssignModal(ex){
-  document.getElementById('m-sub').innerHTML=S.subjects.map(s=>`<option value="${s.name}">${s.code?s.code+' – ':''} ${s.name}</option>`).join('');
-  document.getElementById('m-fac').innerHTML=S.faculty.map(f=>`<option value="${f.name}">${f.init} – ${f.name}</option>`).join('');
-  document.getElementById('m-room').innerHTML=S.rooms.map(r=>`<option value="${r.name}">${r.name} (${r.type})</option>`).join('');
-  if(ex){document.getElementById('m-sub').value=ex.subject;document.getElementById('m-fac').value=ex.faculty;document.getElementById('m-room').value=ex.room;}
-}
-function closeAssign(){document.getElementById('assign-overlay').style.display='none';pendingCell=null;pendingMaster=null;}
-function confirmAssign(){
-  const sub=document.getElementById('m-sub').value,fac=document.getElementById('m-fac').value,room=document.getElementById('m-room').value;
-  if(pendingCell){
-    S.timetable[`${pendingCell.day}_${pendingCell.si}`]={subject:sub,faculty:fac,room:room};
-    save();closeAssign();renderTT();renderHome();toast('Assigned ✓');
-  }else if(pendingMaster){
-    S.masterTT[`${pendingMaster.lbl}_${pendingMaster.day}_${pendingMaster.si}`]={subject:sub,faculty:fac,room:room};
-    save();closeAssign();renderMasterGrid();toast('Assigned ✓');
+
+// ══ ASSIGN MODAL ══
+function openA(classId,day,si){
+  const key=`${classId}_${day}_${si}`;
+  const existing=S.timetable[key];
+  const cls=S.classes.find(c=>c.id===classId)||{};
+  const sl=S.slots[si]||{};
+  pendingA={classId,day,si};
+  document.getElementById('a-title').textContent=`${cls.stream||''} ${cls.year||''} · ${day}`;
+  document.getElementById('a-sub').textContent=`Slot: ${sl.label||''} (${sl.type||''})`;
+  const classSubs=S.subjects.filter(s=>s.classId===classId);
+  const mSub=document.getElementById('m-sub');
+  mSub.innerHTML=classSubs.length
+    ?classSubs.map(s=>{const f=S.faculty.find(f=>f.id===s.facultyId)||{init:'?'};return `<option value="${s.id}">${s.name}${s.code?' ('+s.code+')':''} — ${f.init} [${s.type}]</option>`;}).join('')
+    :'<option value="">No subjects for this class</option>';
+  mSub.onchange=function(){const sub=S.subjects.find(s=>s.id===this.value);if(sub)document.getElementById('m-fac').value=sub.facultyId;};
+  document.getElementById('m-fac').innerHTML=S.faculty.map(f=>`<option value="${f.id}">${f.init} – ${f.name}</option>`).join('');
+  document.getElementById('m-room').innerHTML=S.rooms.map(r=>`<option value="${r.id}">${r.name} (${r.type})</option>`).join('');
+  if(existing){
+    mSub.value=existing.subjectId;
+    document.getElementById('m-fac').value=existing.facultyId;
+    document.getElementById('m-room').value=existing.roomId;
+    document.getElementById('del-btn').style.display='inline-flex';
+  }else{
+    if(classSubs.length) document.getElementById('m-fac').value=classSubs[0].facultyId;
+    document.getElementById('del-btn').style.display='none';
   }
+  document.getElementById('adlg').style.display='flex';
 }
-function deleteCell(day,si){delete S.timetable[`${day}_${si}`];save();renderTT();renderHome();}
-function clearAll(){if(confirm('Clear all class timetable assignments?')){S.timetable={};save();renderTT();renderHome();toast('Cleared');}}
+function closeA(){document.getElementById('adlg').style.display='none';pendingA=null;}
+function confirmA(){
+  if(!pendingA)return;
+  const sub=document.getElementById('m-sub').value,fac=document.getElementById('m-fac').value,room=document.getElementById('m-room').value;
+  if(!sub){toast('Select a subject');return;}
+  S.timetable[`${pendingA.classId}_${pendingA.day}_${pendingA.si}`]={subjectId:sub,facultyId:fac,roomId:room};
+  save();closeA();renderClassTT(pendingA.classId);toast('Assigned ✓');
+}
+function deleteA(){
+  if(!pendingA)return;
+  delete S.timetable[`${pendingA.classId}_${pendingA.day}_${pendingA.si}`];
+  save();closeA();renderClassTT(pendingA.classId);
+}
+function delCell(classId,day,si){delete S.timetable[`${classId}_${day}_${si}`];save();renderClassTT(classId);}
+
+// ══ AUTO-FILL ══
+// Proper algorithm:
+// 1. Faculty assigned from subject definition (no guessing)
+// 2. Theory: max 1 period/day per subject per class, spread across different days
+// 3. Practical: 2 consecutive practical-type slots on same day
+// 4. Never double-book faculty across classes in same slot
+// 5. Respect max periods
 function autoFill(){
+  if(!S.classes.length||!S.slots.length||!S.subjects.length){toast('Add classes, slots and subjects first');return;}
+  // Only clear non-loaded assignments? User may have the loaded B.Sc. data.
+  // Clear all and rebuild
   S.timetable={};
-  const free={};DAYS.forEach(d=>S.slots.forEach((_,si)=>{free[`${d}_${si}`]=true;}));
-  S.subjects.forEach((sub,subi)=>{
-    let placed=0;
-    const fac=S.faculty[subi%Math.max(1,S.faculty.length)];
-    const room=S.rooms.find(r=>sub.type==='practical'?r.type==='lab':r.type==='classroom')||S.rooms[0];
-    if(!fac||!room)return;
-    for(let d=0;d<DAYS.length&&placed<sub.hrs;d++)
-      for(let si=0;si<S.slots.length&&placed<sub.hrs;si++){
-        const k=`${DAYS[d]}_${si}`;if(free[k]){S.timetable[k]={subject:sub.name,faculty:fac.name,room:room.name};free[k]=false;placed++;}
+
+  const facUsed={}; // facId -> Set of "day_si"
+  S.faculty.forEach(f=>{facUsed[f.id]=new Set();});
+
+  function isFacFree(facId,day,si){return !facUsed[facId]?.has(`${day}_${si}`);}
+  function useFac(facId,day,si){facUsed[facId]?.add(`${day}_${si}`);}
+  function facPeriods(facId){return facUsed[facId]?.size||0;}
+
+  const practicalSlotIdxs=S.slots.map((s,i)=>s.type==='practical'?i:-1).filter(i=>i>=0);
+  const theorySlotIdxs=S.slots.map((s,i)=>s.type==='theory'?i:-1).filter(i=>i>=0);
+
+  S.classes.forEach(cls=>{
+    const classId=cls.id;
+    const practicals=S.subjects.filter(s=>s.classId===classId&&s.type==='practical');
+    const theories=S.subjects.filter(s=>s.classId===classId&&s.type==='theory');
+
+    // Practicals first (need 2 consecutive practical slots)
+    practicals.forEach(sub=>{
+      const fac=S.faculty.find(f=>f.id===sub.facultyId);
+      const room=S.rooms.find(r=>r.type==='lab')||S.rooms[0];
+      if(!fac||!room)return;
+      let placed=0;
+      const days=[...DAYS].sort(()=>Math.random()-.5);
+      for(const day of days){
+        if(placed>=sub.periodsPerWeek)break;
+        // find 2 consecutive practical slots
+        for(let pi=0;pi<practicalSlotIdxs.length-1;pi++){
+          const si1=practicalSlotIdxs[pi],si2=practicalSlotIdxs[pi+1];
+          if(si2!==si1+1)continue;
+          const k1=`${classId}_${day}_${si1}`,k2=`${classId}_${day}_${si2}`;
+          if(S.timetable[k1]||S.timetable[k2])continue;
+          if(!isFacFree(sub.facultyId,day,si1)||!isFacFree(sub.facultyId,day,si2))continue;
+          if(fac.maxPeriods>0&&facPeriods(sub.facultyId)+2>fac.maxPeriods)continue;
+          S.timetable[k1]={subjectId:sub.id,facultyId:sub.facultyId,roomId:room.id};
+          S.timetable[k2]={subjectId:sub.id,facultyId:sub.facultyId,roomId:room.id};
+          useFac(sub.facultyId,day,si1);useFac(sub.facultyId,day,si2);
+          placed+=2;break;
+        }
       }
+    });
+
+    // Theories: max 1 per day per subject, spread evenly
+    theories.forEach(sub=>{
+      const fac=S.faculty.find(f=>f.id===sub.facultyId);
+      const room=S.rooms.find(r=>r.type==='classroom')||S.rooms[0];
+      if(!fac||!room)return;
+      let placed=0;
+      const usedDays=new Set();
+      // Cycle through days evenly
+      const dayOrder=[...DAYS].sort(()=>Math.random()-.5);
+      outer: for(let pass=0;pass<2;pass++){
+        for(const day of dayOrder){
+          if(placed>=sub.periodsPerWeek)break outer;
+          if(usedDays.has(day))continue;
+          const slots=[...theorySlotIdxs].sort(()=>Math.random()-.5);
+          for(const si of slots){
+            const key=`${classId}_${day}_${si}`;
+            if(S.timetable[key])continue;
+            if(!isFacFree(sub.facultyId,day,si))continue;
+            if(fac.maxPeriods>0&&facPeriods(sub.facultyId)>=fac.maxPeriods)break;
+            S.timetable[key]={subjectId:sub.id,facultyId:sub.facultyId,roomId:room.id};
+            useFac(sub.facultyId,day,si);usedDays.add(day);placed++;break;
+          }
+        }
+      }
+    });
   });
-  save();renderTT();renderHome();toast('Auto-filled ✓');
+
+  save();renderTTScreen();toast(`Auto-fill complete — ${Object.keys(S.timetable).length} periods assigned ✓`);
 }
 
-// ═══ MASTER TT ═══
-function renderMaster(){
-  document.getElementById('day-tabs').innerHTML=DAYS.map(d=>`<button class="day-tab ${d===masterDay?'active':''}" onclick="setMD('${d}')">${d}</button>`).join('');
+function clearTT(){if(confirm('Clear all assignments?')){S.timetable={};save();renderTTScreen();toast('Cleared');}}
+
+// ══ MASTER TT ══
+function renderMasterScreen(){
+  document.getElementById('dtabs').innerHTML=DAYS.map(d=>`<button class="dtab ${d===masterDay?'active':''}" onclick="setMD('${d}')">${d}</button>`).join('');
   renderMasterGrid();
 }
-function setMD(d){masterDay=d;renderMaster();}
+function setMD(d){masterDay=d;renderMasterScreen();}
 function renderMasterGrid(){
-  const streams=S.streams,slots=S.slots,day=masterDay;
-  if(!streams.length){document.getElementById('master-grid').innerHTML='<p style="color:var(--muted);padding:20px">No streams set up — go to Setup.</p>';return;}
-  // streams as rows, slots as top-row columns
-  let h=`<table class="master-table"><thead><tr><th class="slot-hd">Stream / Class</th>`;
-  slots.forEach(slot=>{h+=`<th>${slot}</th>`;});
+  const day=masterDay;
+  if(!S.classes.length||!S.slots.length){document.getElementById('master-grid').innerHTML='<p style="color:var(--muted);padding:14px">Add classes and slots in Setup.</p>';return;}
+  // classes = rows, slots = columns
+  let h=`<table style="border-collapse:separate;border-spacing:4px;width:100%;min-width:${80+S.slots.length*90}px">
+    <thead><tr><th style="font-size:var(--sm);font-weight:700;color:var(--muted);text-align:left;padding:6px 10px;white-space:nowrap;min-width:100px">Class</th>`;
+  S.slots.forEach(sl=>{
+    if(sl.type==='lunch') h+=`<th style="background:#FFF9C4;color:#795500;font-size:10px;padding:5px 2px;min-width:26px;text-align:center">L<br>U<br>N<br>C<br>H</th>`;
+    else h+=`<th style="font-size:11px;font-weight:700;color:var(--muted);text-align:center;padding:6px 3px;white-space:nowrap">${sl.label}</th>`;
+  });
   h+=`</tr></thead><tbody>`;
-  streams.forEach(str=>{
-    h+=`<tr><th class="slot-hd">${str.stream} ${str.section}</th>`;
-    slots.forEach((slot,si)=>{
-      const key=`${str.label}_${day}_${si}`,cell=S.masterTT[key];
+  S.classes.forEach(cls=>{
+    h+=`<tr><th style="text-align:left;font-size:var(--sm);font-weight:700;color:var(--text);padding:5px 10px;white-space:nowrap;background:var(--bg);border-radius:6px">${cls.stream}<br><span style="font-size:10px;font-weight:500;color:var(--muted)">${cls.year}</span></th>`;
+    S.slots.forEach((sl,si)=>{
+      if(sl.type==='lunch'){h+=`<td style="padding:0"><div style="background:#FFF9C4;min-height:54px;border-radius:6px"></div></td>`;return;}
+      const key=`${cls.id}_${day}_${si}`;
+      const cell=S.timetable[key];
       if(cell){
-        const {bg,text}=cc(cell.subject);
-        const sh=cell.subject.length>13?cell.subject.substring(0,12)+'…':cell.subject;
-        h+=`<td style="padding:3px"><div class="mc" style="background:${bg}" onclick="openMasterAssign('${str.label}','${day}',${si})">
-          <button class="mc-del" style="color:${text}" onclick="event.stopPropagation();deleteMC('${str.label}','${day}',${si})">×</button>
-          <span class="mc-sub" style="color:${text}">${sh}</span>
-          <span class="mc-fac" style="color:${text}">${cell.faculty.split(' ')[0]}</span>
-          <span class="mc-room" style="color:${text}">${cell.room}</span>
+        const sub=S.subjects.find(s=>s.id===cell.subjectId)||{name:'?'};
+        const fac=S.faculty.find(f=>f.id===cell.facultyId)||{init:'?'};
+        const {bg,t}=sc(cell.subjectId);
+        const sn=sub.name.length>11?sub.name.substring(0,10)+'…':sub.name;
+        h+=`<td style="padding:3px"><div class="mc" style="background:${bg}">
+          <span class="ci-sub" style="color:${t};font-size:10px">${sn}</span>
+          <span class="ci-fac" style="color:${t};font-size:9px">${fac.init}</span>
         </div></td>`;
-      }else{
-        h+=`<td style="padding:3px"><div class="mc empty" onclick="openMasterAssign('${str.label}','${day}',${si})"><span style="font-size:18px;color:var(--hint)">+</span></div></td>`;
-      }
+      }else{h+=`<td style="padding:3px"><div class="mc empty"></div></td>`;}
     });
     h+=`</tr>`;
   });
   h+=`</tbody></table>`;
   document.getElementById('master-grid').innerHTML=h;
 }
-function openMasterAssign(lbl,day,si){
-  pendingMaster={lbl,day,si};pendingCell=null;
-  const ex=S.masterTT[`${lbl}_${day}_${si}`];
-  const str=S.streams.find(s=>s.label===lbl)||{};
-  fillAssignModal(ex);
-  document.getElementById('assign-title').textContent=`${str.stream||''} ${str.section||''} · ${day} · ${S.slots[si]}`;
-  document.getElementById('assign-overlay').style.display='flex';
-}
-function deleteMC(lbl,day,si){delete S.masterTT[`${lbl}_${day}_${si}`];save();renderMasterGrid();}
 
-// ═══ HOME ═══
+// ══ HOME ══
 function renderHome(){
-  document.getElementById('hero-college').textContent=S.college;
-  document.getElementById('hero-class').textContent=S.dept;
-  document.getElementById('hero-sem').textContent=S.sem+' · '+S.year;
-  document.getElementById('sl-college').textContent=S.college;
-  const total=Object.keys(S.timetable).length,tot2=DAYS.length*S.slots.length,pct=tot2?Math.round(total/tot2*100):0;
-  document.getElementById('fill-pct').textContent=pct+'%';
-  document.getElementById('fill-bar').style.width=pct+'%';
-  document.getElementById('hs-filled').textContent=total;
-  document.getElementById('hs-free').textContent=tot2-total;
-  document.getElementById('hs-subs').textContent=S.subjects.length;
-  document.getElementById('hs-fac').textContent=S.faculty.length;
+  document.getElementById('h-col').textContent=S.college;
+  document.getElementById('h-sem').textContent=S.sem+' · '+S.year;
+  document.getElementById('sl-col').textContent=S.college;
+  const total=Object.keys(S.timetable).length,tot2=S.classes.length*DAYS.length*S.slots.filter(s=>s.type!=='lunch').length;
+  const pct=tot2?Math.round(total/tot2*100):0;
+  const cards=[
+    {label:'Classes',val:S.classes.length,col:'var(--blue)',bg:'var(--blue-lt)',fn:"go('setup')"},
+    {label:'Subject Assignments',val:S.subjects.length,col:'var(--green)',bg:'var(--green-lt)',fn:"go('setup')"},
+    {label:'Faculty',val:S.faculty.length,col:'var(--amber)',bg:'var(--amber-lt)',fn:"go('setup')"},
+    {label:'Periods Filled',val:total,col:'var(--indigo)',bg:'var(--indigo-lt)',fn:"go('timetable')"},
+    {label:'Free Slots',val:Math.max(0,tot2-total),col:'var(--purple)',bg:'var(--purple-lt)',fn:"go('timetable')"},
+    {label:'Utilisation',val:pct+'%',col:'var(--teal)',bg:'var(--teal-lt)',fn:"go('summary')"},
+  ];
+  document.getElementById('home-cards').innerHTML=cards.map(c=>`
+    <div onclick="${c.fn}" style="background:var(--surface);border-radius:var(--r);padding:16px;box-shadow:var(--sh);cursor:pointer;border:1.5px solid transparent;transition:all .15s" onmouseover="this.style.borderColor='#90BFF9'" onmouseout="this.style.borderColor='transparent'">
+      <div style="font-size:26px;font-weight:700;color:${c.col}">${c.val}</div>
+      <div style="font-size:var(--sm);color:var(--muted);margin-top:4px">${c.label}</div>
+    </div>`).join('');
+  document.getElementById('home-status').innerHTML=`
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+      ${S.classes.length?'':'<span style="color:var(--amber)">⚠ No classes added — go to Setup</span>'}
+      ${S.slots.length?'':'<span style="color:var(--amber)">⚠ No time slots — go to Setup</span>'}
+      ${S.faculty.length?'':'<span style="color:var(--amber)">⚠ No faculty added — go to Setup</span>'}
+      ${S.subjects.length?'':'<span style="color:var(--amber)">⚠ No subject assignments — go to Setup</span>'}
+      ${S.classes.length&&S.slots.length&&S.faculty.length&&S.subjects.length?'<span style="color:var(--green)">✓ Ready — click Auto-fill on Class Timetable or use it as reference</span>':''}
+    </div>`;
 }
 
-// ═══ SUMMARY ═══
+// ══ SUMMARY ══
 function renderSummary(){
-  const total=Object.keys(S.timetable).length,tot2=DAYS.length*S.slots.length,pct=tot2?Math.round(total/tot2*100):0;
+  const total=Object.keys(S.timetable).length,tot2=S.classes.length*DAYS.length*S.slots.filter(s=>s.type!=='lunch').length,pct=tot2?Math.round(total/tot2*100):0;
   document.getElementById('sum-stats').innerHTML=`
-    <div class="sum-stat"><div class="sv" style="color:var(--blue)">${total}</div><div class="sl">Slots filled</div></div>
-    <div class="sum-stat"><div class="sv" style="color:var(--amber)">${tot2-total}</div><div class="sl">Free slots</div></div>
-    <div class="sum-stat"><div class="sv" style="color:var(--green)">${pct}%</div><div class="sl">Utilisation</div></div>`;
-  const fl={};S.faculty.forEach(f=>{fl[f.name]=0;});
-  Object.values(S.timetable).forEach(c=>{fl[c.faculty]!==undefined?fl[c.faculty]++:(fl[c.faculty]=1);});
+    <div class="sstat"><div class="sv" style="color:var(--blue)">${total}</div><div class="sl">Filled</div></div>
+    <div class="sstat"><div class="sv" style="color:var(--amber)">${Math.max(0,tot2-total)}</div><div class="sl">Free</div></div>
+    <div class="sstat"><div class="sv" style="color:var(--green)">${pct}%</div><div class="sl">Used</div></div>`;
+  const fl={};S.faculty.forEach(f=>{fl[f.id]=0;});
+  Object.values(S.timetable).forEach(c=>{if(fl[c.facultyId]!==undefined)fl[c.facultyId]++;});
   const maxL=Math.max(1,...Object.values(fl));
   document.getElementById('fac-load').innerHTML=S.faculty.map(f=>{
-    const h=fl[f.name]||0;
-    return `<div class="fac-row"><span class="fac-nm">${f.name}</span><div class="fac-bar-w"><div class="fac-bar-f" style="width:${Math.round(h/maxL*100)}%"></div></div><span class="fac-hrs">${h}h</span></div>`;
-  }).join('')||'<p style="color:var(--muted)">No assignments yet.</p>';
-  const sc={};S.subjects.forEach(s=>{sc[s.name]=0;});
-  Object.values(S.timetable).forEach(c=>{sc[c.subject]!==undefined?sc[c.subject]++:(sc[c.subject]=1);});
-  document.getElementById('sub-status').innerHTML=S.subjects.map((s,i)=>{
-    const done=sc[s.name]||0,ok=done>=s.hrs,{bg,text}=CELL_COLORS[i%CELL_COLORS.length];
-    return `<div class="sub-row"><span class="sub-dot" style="background:${bg};border:1.5px solid ${text}"></span>
-      <span class="sub-title">${s.name}</span>
-      <span class="sub-badge" style="background:${ok?'#E8F5E9':'#FFEBEE'};color:${ok?'#2E7D32':'#C62828'}">${done}/${s.hrs}h ${ok?'✓':'⚠'}</span></div>`;
-  }).join('');
-  const conflicts=[],sf={};
-  Object.entries(S.timetable).forEach(([k,v])=>{
-    const[day,si]=k.split('_'),sk=`${v.faculty}_${si}`;
-    if(sf[sk]&&sf[sk]!==day)conflicts.push(`${v.faculty} double-booked at ${S.slots[si]} (${sf[sk]} & ${day})`);
-    sf[sk]=day;
-  });
-  document.getElementById('conflict-section').innerHTML=conflicts.length
-    ?`<div class="card conflict-box"><div class="ct">⚠ Conflicts</div><ul>${conflicts.map(c=>`<li>${c}</li>`).join('')}</ul></div>`:'';
-}
-
-// ═══ PRINT ═══
-function openPrintDialog(){document.getElementById('print-overlay').style.display='flex';}
-
-// Build class TT print section — days as ROWS, slots as top COLUMNS
-function buildClassTTPrint(){
-  const c=S.college,d=S.dept,s=S.sem,y=S.year;
-  let h=`<div class="ppage">
-    <div class="ph"><h2>${c}</h2><p>${d} &nbsp;|&nbsp; ${s} &nbsp;|&nbsp; ${y}</p></div>
-    <table class="pt"><thead><tr><th class="rh">Day</th>`;
-  S.slots.forEach(slot=>{h+=`<th>${slot}</th>`;});
-  h+=`</tr></thead><tbody>`;
-  DAYS.forEach(day=>{
-    h+=`<tr><td style="font-weight:700;white-space:nowrap;background:#E3F0FF;color:#0D3B82">${day}</td>`;
-    S.slots.forEach((slot,si)=>{
-      const cell=S.timetable[`${day}_${si}`];
-      const {bg,text}=cell?cc(cell.subject):{bg:'#fafafa',text:'#aaa'};
-      h+=`<td><div class="cellp" style="background:${cell?bg:'transparent'}">${cell
-        ?`<div class="cs" style="color:${text}">${cell.subject}</div>
-           <div class="cf" style="color:${text}">${cell.faculty}</div>
-           <div class="cr" style="color:${text}">${cell.room}</div>`
-        :''}</div></td>`;
+    const h=fl[f.id]||0,over=f.maxPeriods>0&&h>f.maxPeriods;
+    return `<div class="frow"><span class="fnm">${f.init} – ${f.name}</span>
+      <div class="fbar-w"><div class="fbar-f" style="width:${Math.round(h/maxL*100)}%;background:${over?'var(--red)':'var(--blue)'}"></div></div>
+      <span class="fhrs" style="color:${over?'var(--red)':'var(--muted)'}">${h}${f.maxPeriods?' / '+f.maxPeriods:''}p ${over?'⚠':''}</span></div>`;
+  }).join('')||'<p style="color:var(--muted)">No faculty added.</p>';
+  let ssH='';
+  S.classes.forEach(cls=>{
+    const classSubs=S.subjects.filter(s=>s.classId===cls.id);
+    if(!classSubs.length)return;
+    ssH+=`<div style="font-size:var(--sm);font-weight:700;color:var(--blue);margin:10px 0 5px">${cls.stream} ${cls.year} (${cls.label})</div>`;
+    classSubs.forEach((sub,i)=>{
+      const placed=Object.entries(S.timetable).filter(([k,v])=>k.startsWith(cls.id+'_')&&v.subjectId===sub.id).length;
+      const ok=placed>=sub.periodsPerWeek,{bg,t}=COLS[i%COLS.length];
+      const fac=S.faculty.find(f=>f.id===sub.facultyId)||{name:'?'};
+      ssH+=`<div class="srow"><span class="sdot" style="background:${bg};border:1.5px solid ${t}"></span>
+        <span class="slbl">${sub.name} <span style="color:var(--muted);font-size:11px">${fac.init} | ${sub.type} | ${sub.periodsPerWeek}p/wk</span></span>
+        <span class="sbadge" style="background:${ok?'#E8F5E9':'#FFEBEE'};color:${ok?'#2E7D32':'#C62828'}">${placed}/${sub.periodsPerWeek}p ${ok?'✓':'⚠'}</span></div>`;
     });
-    h+=`</tr>`;
   });
-  h+=`</tbody></table>`;
-  // legend
-  h+=`<p style="font-size:8pt;font-weight:700;margin:8px 0 4px">Subject Legend</p>
-    <table class="pt" style="width:auto">
-      <tr><th>Code</th><th>Subject</th><th>Type</th><th>Hrs/wk</th></tr>`;
-  S.subjects.forEach((s2,i)=>{const {bg,text}=CELL_COLORS[i%CELL_COLORS.length];h+=`<tr><td style="background:${bg};color:${text};font-weight:700">${s2.code||'—'}</td><td>${s2.name}</td><td>${s2.type}</td><td style="text-align:center">${s2.hrs}</td></tr>`;});
-  h+=`</table></div>`;
-  return h;
+  document.getElementById('sub-status').innerHTML=ssH||'<p style="color:var(--muted)">No subjects configured.</p>';
+  const conflicts=[],fk={};
+  Object.entries(S.timetable).forEach(([key,val])=>{
+    const parts=key.split('_'),si=parts[parts.length-1],day=parts[parts.length-2],classId=parts.slice(0,-2).join('_');
+    const k=`${val.facultyId}_${day}_${si}`;
+    if(fk[k]&&fk[k]!==classId){
+      const fac=S.faculty.find(f=>f.id===val.facultyId)||{name:'?'};
+      const c1=S.classes.find(c=>c.id===fk[k])||{stream:'?',year:''};
+      const c2=S.classes.find(c=>c.id===classId)||{stream:'?',year:''};
+      const sl=S.slots[parseInt(si)]||{label:'?'};
+      conflicts.push(`${fac.name}: double-booked on ${day} at ${sl.label} — ${c1.stream} ${c1.year} & ${c2.stream} ${c2.year}`);
+    } else fk[k]=classId;
+  });
+  document.getElementById('conflicts').innerHTML=conflicts.length
+    ?`<div class="card cbox"><div class="ct">⚠ Conflicts (${conflicts.length})</div><ul>${conflicts.map(c=>`<li>${c}</li>`).join('')}</ul></div>`:'';
 }
 
-// Build master TT print — per day, streams as ROWS, slots as top COLUMNS
-function buildMasterTTPrint(){
-  const c=S.college,s=S.sem,y=S.year;
+// ══ PRINT ══
+function openPrintDlg(){document.getElementById('pdlg').style.display='flex';}
+function buildClassPrint(){
   let h='';
-  DAYS.forEach((day)=>{
-    h+=`<div class="ppage">
-      <div class="ph"><h2>${c}</h2><p>MASTER TIMETABLE — All Streams &amp; Classes</p>
-        <div class="phs">${s} | ${y} | ${day}</div></div>`;
-    h+=`<table class="mt"><thead><tr><th class="rh">Stream / Class</th>`;
-    S.slots.forEach(slot=>{h+=`<th>${slot}</th>`;});
+  S.classes.forEach(cls=>{
+    h+=`<div class="ppage"><div class="ph"><h2>${S.college}</h2><p>${cls.stream} ${cls.year} — Timetable</p><div class="phs">${S.sem} | ${S.year}</div></div>
+      <table class="pt"><thead><tr><th class="rh">Day</th>`;
+    S.slots.forEach(sl=>{
+      if(sl.type==='lunch') h+=`<th style="background:#FFF9C4;color:#795500;font-size:7pt;min-width:18px">L<br>U<br>N<br>C<br>H</th>`;
+      else h+=`<th>${sl.label}</th>`;
+    });
     h+=`</tr></thead><tbody>`;
-    S.streams.forEach(st=>{
-      h+=`<tr><td style="font-weight:700;white-space:nowrap;background:#E3F0FF;color:#0D3B82">${st.stream} ${st.section}</td>`;
-      S.slots.forEach((slot,si)=>{
-        const cell=S.masterTT[`${st.label}_${day}_${si}`];
-        const {bg,text}=cell?cc(cell.subject):{bg:'transparent',text:'#000'};
-        h+=`<td style="background:${cell?bg:'transparent'}">${cell
-          ?`<div class="ml" style="color:${text}">${cell.subject}</div>
-             <div class="mf" style="color:${text}">${cell.faculty}</div>
-             <div class="mr" style="color:${text}">${cell.room}</div>`
-          :''}</td>`;
+    DAYS.forEach(day=>{
+      h+=`<tr><td style="font-weight:700;background:#E3F0FF;color:#0D3B82;white-space:nowrap">${day}</td>`;
+      S.slots.forEach((sl,si)=>{
+        if(sl.type==='lunch'){h+=`<td style="background:#FFF9C4"></td>`;return;}
+        const cell=S.timetable[`${cls.id}_${day}_${si}`];
+        if(cell){
+          const sub=S.subjects.find(s=>s.id===cell.subjectId)||{name:'?'};
+          const fac=S.faculty.find(f=>f.id===cell.facultyId)||{init:'?'};
+          const room=S.rooms.find(r=>r.id===cell.roomId)||{name:''};
+          const {bg,t}=sc(cell.subjectId);
+          h+=`<td><div class="cellp${sub.type==='practical'?' lab':''}" style="background:${bg}">
+            <div class="cs" style="color:${t}">${sub.name}</div>
+            <div class="cf" style="color:${t}">${fac.init}${room.name?' | '+room.name:''}</div></div></td>`;
+        }else h+=`<td></td>`;
       });
       h+=`</tr>`;
     });
@@ -898,92 +1200,115 @@ function buildMasterTTPrint(){
   });
   return h;
 }
-
-// Build faculty-wise TT — one page per faculty, days as ROWS, slots as top COLUMNS
-function buildFacultyTTPrint(){
-  const c=S.college,y=S.year,s=S.sem;
+function buildMasterPrint(){
   let h='';
-  S.faculty.forEach(fac=>{
-    h+=`<div class="ppage">
-      <div class="ph"><h2>${c}</h2>
-        <p>Individual Timetable — <strong>${fac.name}</strong></p>
-        <div class="phs">${s} | ${y}</div></div>
-      <table class="ft"><thead><tr><th class="rh">Day</th>`;
-    S.slots.forEach(slot=>{h+=`<th>${slot}</th>`;});
+  DAYS.forEach(day=>{
+    h+=`<div class="ppage"><div class="ph"><h2>${S.college}</h2><p>MASTER TIMETABLE — All Classes</p><div class="phs">${S.sem} | ${S.year} | ${day}</div></div>
+      <table class="mt2"><thead><tr><th class="rh">Class</th>`;
+    S.slots.forEach(sl=>{
+      if(sl.type==='lunch') h+=`<th style="background:#FFF9C4;color:#795500;font-size:6pt">L</th>`;
+      else h+=`<th>${sl.label}</th>`;
+    });
     h+=`</tr></thead><tbody>`;
-    DAYS.forEach(day=>{
-      h+=`<tr><td style="font-weight:700;white-space:nowrap;background:#E8F5E9;color:#1B5E20">${day}</td>`;
-      S.slots.forEach((slot,si)=>{
-        const cell=S.timetable[`${day}_${si}`];
-        const match=cell&&cell.faculty===fac.name;
-        if(match){
-          const {bg,text}=cc(cell.subject);
-          h+=`<td><div class="cellp" style="background:${bg}">
-            <div class="fcs" style="color:${text}">${cell.subject}</div>
-            <div class="fcr" style="color:${text}">${cell.room}</div></div></td>`;
-        }else{
-          h+=`<td></td>`;
-        }
+    S.classes.forEach(cls=>{
+      h+=`<tr><td style="font-weight:700;background:#E3F0FF;color:#0D3B82;white-space:nowrap">${cls.stream} ${cls.year}</td>`;
+      S.slots.forEach((sl,si)=>{
+        if(sl.type==='lunch'){h+=`<td style="background:#FFF9C4"></td>`;return;}
+        const cell=S.timetable[`${cls.id}_${day}_${si}`];
+        if(cell){
+          const sub=S.subjects.find(s=>s.id===cell.subjectId)||{name:'?'};
+          const fac=S.faculty.find(f=>f.id===cell.facultyId)||{init:'?'};
+          const {bg,t}=sc(cell.subjectId);
+          h+=`<td style="background:${bg}"><div class="ml2" style="color:${t}">${sub.name}</div><div class="mf2" style="color:${t}">${fac.init}</div></td>`;
+        }else h+=`<td></td>`;
       });
       h+=`</tr>`;
     });
-    h+=`</tbody></table>
-    <p style="font-size:8.5pt;margin-top:10px">
-      <strong>Total periods/week:</strong> ${Object.values(S.timetable).filter(c=>c.faculty===fac.name).length}
-    </p></div>`;
+    h+=`</tbody></table></div>`;
   });
   return h;
 }
-
+function buildFacultyPrint(){
+  let h='';
+  S.faculty.forEach(fac=>{
+    const total=Object.values(S.timetable).filter(c=>c.facultyId===fac.id).length;
+    h+=`<div class="ppage"><div class="ph"><h2>${S.college}</h2><p>Individual Timetable — ${fac.name}${fac.dept?' ('+fac.dept+')':''}</p><div class="phs">${S.sem} | ${S.year} | Total: ${total} periods/week</div></div>
+      <table class="ft"><thead><tr><th class="rh">Day</th>`;
+    S.slots.forEach(sl=>{
+      if(sl.type==='lunch') h+=`<th style="background:#FFF9C4;color:#795500;font-size:6pt">L</th>`;
+      else h+=`<th>${sl.label}</th>`;
+    });
+    h+=`</tr></thead><tbody>`;
+    DAYS.forEach(day=>{
+      h+=`<tr><td style="font-weight:700;background:#E8F5E9;color:#1B5E20;white-space:nowrap">${day}</td>`;
+      S.slots.forEach((sl,si)=>{
+        if(sl.type==='lunch'){h+=`<td style="background:#FFF9C4"></td>`;return;}
+        let found=null;
+        for(const cls of S.classes){
+          const cell=S.timetable[`${cls.id}_${day}_${si}`];
+          if(cell&&cell.facultyId===fac.id){const sub=S.subjects.find(s=>s.id===cell.subjectId)||{name:'?'};found={cls,sub,cell};break;}
+        }
+        if(found){
+          const {bg,t}=sc(found.sub.id);
+          h+=`<td><div class="cellp" style="background:${bg}"><div class="cs" style="color:${t}">${found.sub.name}</div><div class="cf" style="color:${t}">${found.cls.stream} ${found.cls.year}</div></div></td>`;
+        }else h+=`<td></td>`;
+      });
+      h+=`</tr>`;
+    });
+    h+=`</tbody></table></div>`;
+  });
+  return h;
+}
 function execPrint(type){
-  document.getElementById('print-overlay').style.display='none';
-  const pa=document.getElementById('print-area');
+  document.getElementById('pdlg').style.display='none';
   let html='';
-  if(type==='class') html=buildClassTTPrint();
-  else if(type==='master') html=buildMasterTTPrint();
-  else if(type==='faculty') html=buildFacultyTTPrint();
-  else if(type==='all') html=buildClassTTPrint()+buildMasterTTPrint()+buildFacultyTTPrint();
-  pa.innerHTML=html;
-  pa.style.display='block';
+  if(type==='class')html=buildClassPrint();
+  else if(type==='master')html=buildMasterPrint();
+  else if(type==='faculty')html=buildFacultyPrint();
+  else html=buildClassPrint()+buildMasterPrint()+buildFacultyPrint();
+  const pa=document.getElementById('parea');pa.innerHTML=html;pa.style.display='block';
   setTimeout(()=>{window.print();pa.style.display='none';},120);
 }
 
-// ═══ INSTALL ═══
-// Listen BEFORE page load completes
+// ══ INSTALL ══
 window.addEventListener('beforeinstallprompt',e=>{
-  e.preventDefault();
-  deferredPrompt=e;
-  document.getElementById('install-btn-sb').classList.add('show');
-  document.getElementById('install-btn-top').classList.add('show');
-  toast('App can be installed — click "Install App"');
+  e.preventDefault();deferredPrompt=e;
+  document.getElementById('isb').classList.add('show');
+  document.getElementById('itop').classList.add('show');
 });
 window.addEventListener('appinstalled',()=>{
   deferredPrompt=null;
-  document.getElementById('install-btn-sb').classList.remove('show');
-  document.getElementById('install-btn-top').classList.remove('show');
-  toast('App installed successfully ✓');
+  document.getElementById('isb').classList.remove('show');
+  document.getElementById('itop').classList.remove('show');
+  toast('App installed ✓');
 });
 function doInstall(){
-  if(deferredPrompt){
-    deferredPrompt.prompt();
-    deferredPrompt.userChoice.then(r=>{if(r.outcome==='accepted')toast('Installing…');deferredPrompt=null;});
-  }else{
-    toast('Host on HTTPS (GitHub Pages) for install to work — see INSTALL.txt');
-  }
+  if(deferredPrompt){deferredPrompt.prompt();deferredPrompt.userChoice.then(()=>{deferredPrompt=null;});}
+  else toast('Host on GitHub Pages (HTTPS) for Install button to appear');
 }
 
-// ═══ TOAST ═══
-function toast(msg){const el=document.createElement('div');el.className='toast';el.textContent=msg;document.body.appendChild(el);setTimeout(()=>el.remove(),3000);}
+// ══ TOAST ══
+function toast(msg){const e=document.createElement('div');e.className='toast';e.textContent=msg;document.body.appendChild(e);setTimeout(()=>e.remove(),3000);}
 
-// ═══ INIT ═══
+// ══ INIT ══
 load();
+// If no data yet, auto-load the B.Sc. reference data
+if(!S.slots.length&&!S.classes.length&&!S.faculty.length){
+  loadDefSlots();
+  loadDefClasses();
+  // Add default rooms
+  [{name:'Classroom',type:'classroom'},{name:'Physics Lab',type:'lab'},{name:'Chemistry Lab',type:'lab'},{name:'Maths Lab',type:'lab'}]
+    .forEach(r=>{if(!S.rooms.find(x=>x.name===r.name))S.rooms.push({id:uid(),...r});});
+  save();
+}
 renderHome();
 renderSetup();
 
+// Auto-load actual B.Sc. 2025-26 timetable if no timetable data exists yet
+if(!Object.keys(S.timetable).length&&S.slots.length>=9) loadBScTimetable();
+
 if('serviceWorker' in navigator){
-  navigator.serviceWorker.register('./sw.js')
-    .then(()=>{document.getElementById('topbar-badge').textContent='Offline Ready ✓';})
-    .catch(()=>{document.getElementById('topbar-badge').textContent='Online Mode';});
+  navigator.serviceWorker.register('./sw.js').then(()=>{document.getElementById('badge').textContent='Offline Ready ✓';}).catch(()=>{});
 }
 </script>
 </body>
